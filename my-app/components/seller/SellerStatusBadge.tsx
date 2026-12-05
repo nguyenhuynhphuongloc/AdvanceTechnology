@@ -45,11 +45,11 @@ export default function SellerStatusBadge({ status, label, size = 'md' }: Seller
     };
 
     const sizeClasses = size === 'sm'
-        ? 'px-1.5 py-0.5 text-[9px]'
-        : 'px-2.5 py-1 text-[10px]';
+        ? 'px-2 py-0.5 text-xs'
+        : 'px-2.5 py-1 text-xs';
 
     return (
-        <span className={`inline-flex items-center rounded-full border font-black uppercase tracking-wider ${sizeClasses} ${config.classes}`}>
+        <span className={`inline-flex items-center rounded-full border font-medium ${sizeClasses} ${config.classes}`}>
             {label || config.label}
         </span>
     );

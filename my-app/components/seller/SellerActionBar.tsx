@@ -29,7 +29,7 @@ export default function SellerActionBar({ search, filters, actions }: SellerActi
                         value={search.value}
                         onChange={(e) => search.onChange(e.target.value)}
                         placeholder={search.placeholder || 'Search...'}
-                        className="w-full bg-white border border-gray-200 rounded-lg pl-10 pr-4 py-2.5 text-sm text-gray-900 placeholder-gray-400 focus:border-orange-400 focus:ring-2 focus:ring-orange-100 outline-none transition-all"
+                        className="w-full bg-white border border-gray-200 rounded-lg pl-10 pr-4 py-2.5 text-sm text-gray-900 placeholder-gray-400 focus:border-blue-400 focus:ring-2 focus:ring-blue-100 outline-none transition-all"
                     />
                 </div>
             )}

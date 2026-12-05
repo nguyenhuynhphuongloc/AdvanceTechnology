@@ -1,5 +1,4 @@
-import { redirect } from "next/navigation";
-
+﻿import AdminMediaLibrary from '@/components/admin/AdminMediaLibrary';
 export default function AdminMediaLibraryPage() {
-  redirect("/admin");
+  return <AdminMediaLibrary />;
 }

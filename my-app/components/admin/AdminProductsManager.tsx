@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
   ChangeEvent,
@@ -23,7 +22,7 @@ import {
   updateAdminProduct,
   uploadAdminProductImage,
 } from "@/lib/admin/api";
-import { ADMIN_LOGIN_PATH, ADMIN_MEDIA_LIBRARY_PATH } from "@/lib/admin/constants";
+import { ADMIN_LOGIN_PATH } from "@/lib/admin/constants";
 import { clearAdminSessionToken } from "@/lib/admin/session";
 import type {
   AdminProductCard,
@@ -827,46 +826,12 @@ export default function AdminProductsManager() {
   }
 
   return (
-    <main className="mx-auto flex min-h-screen w-full max-w-7xl flex-col gap-6">
-      <section className="rounded-[28px] border border-black/10 bg-white px-6 py-6 shadow-sm">
-        <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.26em] text-black/45">
-              Product Admin
-            </p>
-            <h1 className="mt-2 text-3xl font-black tracking-tight text-black">
-              Product management
-            </h1>
-          </div>
+    <div className="mx-auto flex w-full min-w-0 flex-col gap-6">
 
-          <div className="flex flex-wrap gap-3">
-            <button
-              type="button"
-              onClick={() => void refreshProducts()}
-              className="rounded-full border border-black/15 px-5 py-3 text-sm font-semibold text-black transition hover:border-black/35"
-            >
-              Refresh products
-            </button>
-            <Link
-              href={ADMIN_MEDIA_LIBRARY_PATH}
-              className="rounded-full border border-black/15 px-5 py-3 text-sm font-semibold text-black transition hover:border-black/35"
-            >
-              Media library
-            </Link>
-            <Link
-              href="/admin"
-              className="rounded-full bg-black px-5 py-3 text-sm font-semibold text-white transition hover:bg-black/85"
-            >
-              Back to dashboard
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      <div className="grid gap-6 xl:grid-cols-[minmax(0,1.45fr)_minmax(360px,0.95fr)]">
-        <section className="rounded-[28px] border border-black/10 bg-white p-6 shadow-sm">
+      <div className="grid gap-6 grid-cols-1">
+        <section className="min-w-0 bg-white">
           <div className="mb-6 flex flex-col gap-2">
-            <h2 className="text-2xl font-black tracking-tight text-black">
+            <h2 className="text-2xl font-bold tracking-tight text-black">
               {editingProductId ? `Editing ${editingProductName ?? "product"}` : "Product form"}
             </h2>
           </div>
@@ -878,7 +843,7 @@ export default function AdminProductsManager() {
                 <input
                   value={name}
                   onChange={(event) => setName(event.target.value)}
-                  className="rounded-2xl border border-black/12 bg-[#fafafa] px-4 py-3 font-normal text-black outline-none transition focus:border-black/35"
+                  className="rounded-md border border-black/12 bg-[#fafafa] px-4 py-3 font-normal text-black outline-none transition focus:border-black/35"
                   placeholder="Oversized denim jacket"
                 />
               </label>
@@ -891,7 +856,7 @@ export default function AdminProductsManager() {
                     setSlugTouched(true);
                     setSlug(event.target.value);
                   }}
-                  className="rounded-2xl border border-black/12 bg-[#fafafa] px-4 py-3 font-normal text-black outline-none transition focus:border-black/35"
+                  className="rounded-md border border-black/12 bg-[#fafafa] px-4 py-3 font-normal text-black outline-none transition focus:border-black/35"
                   placeholder="oversized-denim-jacket"
                 />
                 {existingSlugConflict ? (
@@ -906,7 +871,7 @@ export default function AdminProductsManager() {
                 <input
                   value={sku}
                   onChange={(event) => setSku(event.target.value)}
-                  className="rounded-2xl border border-black/12 bg-[#fafafa] px-4 py-3 font-normal text-black outline-none transition focus:border-black/35"
+                  className="rounded-md border border-black/12 bg-[#fafafa] px-4 py-3 font-normal text-black outline-none transition focus:border-black/35"
                   placeholder="JACKET-001"
                 />
                 {existingSkuConflict ? (
@@ -924,7 +889,7 @@ export default function AdminProductsManager() {
                   step="0.01"
                   value={basePrice}
                   onChange={(event) => setBasePrice(event.target.value)}
-                  className="rounded-2xl border border-black/12 bg-[#fafafa] px-4 py-3 font-normal text-black outline-none transition focus:border-black/35"
+                  className="rounded-md border border-black/12 bg-[#fafafa] px-4 py-3 font-normal text-black outline-none transition focus:border-black/35"
                   placeholder="1590000"
                 />
               </label>
@@ -937,7 +902,7 @@ export default function AdminProductsManager() {
                   value={description}
                   onChange={(event) => setDescription(event.target.value)}
                   rows={5}
-                  className="rounded-2xl border border-black/12 bg-[#fafafa] px-4 py-3 font-normal text-black outline-none transition focus:border-black/35"
+                  className="rounded-md border border-black/12 bg-[#fafafa] px-4 py-3 font-normal text-black outline-none transition focus:border-black/35"
                   placeholder="Write a short product description covering materials, fit, and highlights."
                 />
               </label>
@@ -947,7 +912,7 @@ export default function AdminProductsManager() {
                 <select
                   value={categoryId}
                   onChange={(event) => setCategoryId(event.target.value)}
-                  className="rounded-2xl border border-black/12 bg-[#fafafa] px-4 py-3 font-normal text-black outline-none transition focus:border-black/35"
+                  className="rounded-md border border-black/12 bg-[#fafafa] px-4 py-3 font-normal text-black outline-none transition focus:border-black/35"
                 >
                   <option value="">Select category</option>
                   {categories.map((category) => (
@@ -968,7 +933,7 @@ export default function AdminProductsManager() {
                       Required. This image will be used as the product main image.
                     </p>
                   </div>
-                  <label className="inline-flex cursor-pointer rounded-full bg-black px-4 py-2 text-sm font-semibold text-white">
+                  <label className="inline-flex cursor-pointer rounded-md bg-black px-4 py-2 text-sm font-semibold text-white">
                     Choose image
                     <input
                       type="file"
@@ -996,7 +961,7 @@ export default function AdminProductsManager() {
                       <input
                         value={mainImage.altText}
                         onChange={(event) => updateMainImageAlt(event.target.value)}
-                        className="rounded-2xl border border-black/12 bg-white px-4 py-3 font-normal text-black outline-none transition focus:border-black/35"
+                        className="rounded-md border border-black/12 bg-white px-4 py-3 font-normal text-black outline-none transition focus:border-black/35"
                         placeholder="Main product image"
                       />
                     </label>
@@ -1016,7 +981,7 @@ export default function AdminProductsManager() {
                       You can add multiple images. Variants can be linked to any uploaded gallery image.
                     </p>
                   </div>
-                  <label className="inline-flex cursor-pointer rounded-full border border-black/15 px-4 py-2 text-sm font-semibold text-black">
+                  <label className="inline-flex cursor-pointer rounded-md border border-black/15 px-4 py-2 text-sm font-semibold text-black">
                     Add images
                     <input
                       type="file"
@@ -1033,7 +998,7 @@ export default function AdminProductsManager() {
                     {galleryImages.map((image, index) => (
                       <div
                         key={image.id}
-                        className="grid gap-4 rounded-[22px] border border-black/10 bg-white p-4 md:grid-cols-[120px_minmax(0,1fr)]"
+                        className="grid gap-4 rounded-lg border border-black/10 bg-white p-4 md:grid-cols-[120px_minmax(0,1fr)]"
                       >
                         <Image
                           src={image.previewUrl}
@@ -1041,7 +1006,7 @@ export default function AdminProductsManager() {
                           width={480}
                           height={480}
                           unoptimized
-                          className="h-[120px] w-full rounded-2xl object-cover"
+                          className="h-[120px] w-full rounded-md object-cover"
                         />
 
                         <div className="space-y-3">
@@ -1060,7 +1025,7 @@ export default function AdminProductsManager() {
                             <input
                               value={image.altText}
                               onChange={(event) => updateGalleryImageAlt(image.id, event.target.value)}
-                              className="rounded-2xl border border-black/12 bg-[#fafafa] px-4 py-3 font-normal text-black outline-none transition focus:border-black/35"
+                              className="rounded-md border border-black/12 bg-[#fafafa] px-4 py-3 font-normal text-black outline-none transition focus:border-black/35"
                               placeholder={`Gallery image ${index + 1}`}
                             />
                           </label>
@@ -1085,7 +1050,7 @@ export default function AdminProductsManager() {
                 <button
                   type="button"
                   onClick={addVariantRow}
-                  className="rounded-full border border-black/15 px-4 py-2 text-sm font-semibold text-black"
+                  className="rounded-md border border-black/15 px-4 py-2 text-sm font-semibold text-black"
                 >
                   Add variant
                 </button>
@@ -1095,7 +1060,7 @@ export default function AdminProductsManager() {
                 {variants.map((variant, index) => (
                   <div
                     key={variant.id}
-                    className="rounded-[22px] border border-black/10 bg-white p-4"
+                    className="rounded-lg border border-black/10 bg-white p-4"
                   >
                     <div className="mb-4 flex items-center justify-between gap-3">
                       <p className="text-sm font-bold uppercase tracking-[0.18em] text-black/55">
@@ -1117,7 +1082,7 @@ export default function AdminProductsManager() {
                         <input
                           value={variant.sku}
                           onChange={(event) => updateVariant(variant.id, "sku", event.target.value)}
-                          className="rounded-2xl border border-black/12 bg-[#fafafa] px-4 py-3 font-normal text-black outline-none transition focus:border-black/35"
+                          className="rounded-md border border-black/12 bg-[#fafafa] px-4 py-3 font-normal text-black outline-none transition focus:border-black/35"
                           placeholder="JACKET-001-BLK-M"
                         />
                       </label>
@@ -1126,7 +1091,7 @@ export default function AdminProductsManager() {
                         <input
                           value={variant.size}
                           onChange={(event) => updateVariant(variant.id, "size", event.target.value)}
-                          className="rounded-2xl border border-black/12 bg-[#fafafa] px-4 py-3 font-normal text-black outline-none transition focus:border-black/35"
+                          className="rounded-md border border-black/12 bg-[#fafafa] px-4 py-3 font-normal text-black outline-none transition focus:border-black/35"
                           placeholder="M"
                         />
                       </label>
@@ -1135,7 +1100,7 @@ export default function AdminProductsManager() {
                         <input
                           value={variant.color}
                           onChange={(event) => updateVariant(variant.id, "color", event.target.value)}
-                          className="rounded-2xl border border-black/12 bg-[#fafafa] px-4 py-3 font-normal text-black outline-none transition focus:border-black/35"
+                          className="rounded-md border border-black/12 bg-[#fafafa] px-4 py-3 font-normal text-black outline-none transition focus:border-black/35"
                           placeholder="Black"
                         />
                       </label>
@@ -1149,7 +1114,7 @@ export default function AdminProductsManager() {
                           onChange={(event) =>
                             updateVariant(variant.id, "priceOverride", event.target.value)
                           }
-                          className="rounded-2xl border border-black/12 bg-[#fafafa] px-4 py-3 font-normal text-black outline-none transition focus:border-black/35"
+                          className="rounded-md border border-black/12 bg-[#fafafa] px-4 py-3 font-normal text-black outline-none transition focus:border-black/35"
                           placeholder="Leave empty to use the base price"
                         />
                       </label>
@@ -1158,7 +1123,7 @@ export default function AdminProductsManager() {
                         <select
                           value={variant.imageId}
                           onChange={(event) => updateVariant(variant.id, "imageId", event.target.value)}
-                          className="rounded-2xl border border-black/12 bg-[#fafafa] px-4 py-3 font-normal text-black outline-none transition focus:border-black/35"
+                          className="rounded-md border border-black/12 bg-[#fafafa] px-4 py-3 font-normal text-black outline-none transition focus:border-black/35"
                         >
                           <option value="">No image linked</option>
                           {selectableImages.map((image) => (
@@ -1185,7 +1150,7 @@ export default function AdminProductsManager() {
                   selectableRelatedProducts.map((product) => (
                     <label
                       key={product.id}
-                      className="flex cursor-pointer items-start gap-3 rounded-2xl border border-black/10 bg-white px-4 py-3"
+                      className="flex cursor-pointer items-start gap-3 rounded-md border border-black/10 bg-white px-4 py-3"
                     >
                       <input
                         type="checkbox"
@@ -1202,7 +1167,7 @@ export default function AdminProductsManager() {
                     </label>
                   ))
                 ) : (
-                  <div className="rounded-2xl border border-dashed border-black/15 bg-white px-4 py-8 text-center text-sm text-black/45">
+                  <div className="rounded-md border border-dashed border-black/15 bg-white px-4 py-8 text-center text-sm text-black/45">
                     No products are available in the database for linking yet.
                   </div>
                 )}
@@ -1212,17 +1177,17 @@ export default function AdminProductsManager() {
             {(formError || submitSuccess || uploadStage) && (
               <div className="space-y-3">
                 {uploadStage ? (
-                  <div className="rounded-2xl border border-[#dbeafe] bg-[#eff6ff] px-4 py-3 text-sm font-medium text-[#1d4ed8]">
+                  <div className="rounded-md border border-[#dbeafe] bg-[#eff6ff] px-4 py-3 text-sm font-medium text-[#1d4ed8]">
                     {uploadStage}
                   </div>
                 ) : null}
                 {formError ? (
-                  <div className="rounded-2xl border border-[#fecaca] bg-[#fff1f2] px-4 py-3 text-sm font-medium text-[#b91c1c]">
+                  <div className="rounded-md border border-[#fecaca] bg-[#fff1f2] px-4 py-3 text-sm font-medium text-[#b91c1c]">
                     {formError}
                   </div>
                 ) : null}
                 {submitSuccess ? (
-                  <div className="rounded-2xl border border-[#bbf7d0] bg-[#f0fdf4] px-4 py-3 text-sm font-medium text-[#166534]">
+                  <div className="rounded-md border border-[#bbf7d0] bg-[#f0fdf4] px-4 py-3 text-sm font-medium text-[#166534]">
                     {submitSuccess}
                   </div>
                 ) : null}
@@ -1233,7 +1198,7 @@ export default function AdminProductsManager() {
               <button
                 type="submit"
                 disabled={isSubmitting || isLoadingEditor}
-                className="rounded-full bg-black px-6 py-3 text-sm font-semibold text-white transition hover:bg-black/85 disabled:cursor-wait disabled:bg-black/50"
+                className="rounded-md bg-black px-6 py-3 text-sm font-semibold text-white transition hover:bg-black/85 disabled:cursor-wait disabled:bg-black/50"
               >
                 {isSubmitting
                   ? "Processing..."
@@ -1245,7 +1210,7 @@ export default function AdminProductsManager() {
                 type="button"
                 onClick={resetForm}
                 disabled={isSubmitting}
-                className="rounded-full border border-black/15 px-6 py-3 text-sm font-semibold text-black transition hover:border-black/35 disabled:cursor-not-allowed disabled:text-black/30"
+                className="rounded-md border border-black/15 px-6 py-3 text-sm font-semibold text-black transition hover:border-black/35 disabled:cursor-not-allowed disabled:text-black/30"
               >
                 {editingProductId ? "Cancel editing" : "Reset form"}
               </button>
@@ -1260,10 +1225,10 @@ export default function AdminProductsManager() {
         </section>
 
         <aside className="space-y-6">
-          <section className="rounded-[28px] border border-black/10 bg-white p-6 shadow-sm">
-            <h2 className="text-xl font-black tracking-tight text-black">Payload summary</h2>
+          <section className="rounded-xl border border-black/10 bg-white p-6 shadow-sm">
+            <h2 className="text-xl font-bold tracking-tight text-black">Payload summary</h2>
             <div className="mt-4 grid gap-3 text-sm text-black/65">
-              <div className="rounded-2xl border border-black/8 bg-[#fafafa] px-4 py-3">
+              <div className="rounded-md border border-black/8 bg-[#fafafa] px-4 py-3">
                 <span className="block text-xs font-semibold uppercase tracking-[0.22em] text-black/35">
                   Slug preview
                 </span>
@@ -1271,7 +1236,7 @@ export default function AdminProductsManager() {
                   {slugify(slug) || "No slug yet"}
                 </span>
               </div>
-              <div className="rounded-2xl border border-black/8 bg-[#fafafa] px-4 py-3">
+              <div className="rounded-md border border-black/8 bg-[#fafafa] px-4 py-3">
                 <span className="block text-xs font-semibold uppercase tracking-[0.22em] text-black/35">
                   Base price
                 </span>
@@ -1281,7 +1246,7 @@ export default function AdminProductsManager() {
                     : "No price entered"}
                 </span>
               </div>
-              <div className="rounded-2xl border border-black/8 bg-[#fafafa] px-4 py-3">
+              <div className="rounded-md border border-black/8 bg-[#fafafa] px-4 py-3">
                 <span className="block text-xs font-semibold uppercase tracking-[0.22em] text-black/35">
                   Category
                 </span>
@@ -1293,11 +1258,11 @@ export default function AdminProductsManager() {
           </section>
 
           {createdProduct ? (
-            <section className="rounded-[28px] border border-[#bbf7d0] bg-[#f0fdf4] p-6 shadow-sm">
+            <section className="rounded-xl border border-[#bbf7d0] bg-[#f0fdf4] p-6 shadow-sm">
               <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[#166534]/70">
                 Last created
               </p>
-              <h2 className="mt-2 text-xl font-black tracking-tight text-[#14532d]">
+              <h2 className="mt-2 text-xl font-bold tracking-tight text-[#14532d]">
                 {createdProduct.name}
               </h2>
               <div className="mt-4 grid gap-2 text-sm text-[#166534]">
@@ -1311,10 +1276,10 @@ export default function AdminProductsManager() {
             </section>
           ) : null}
 
-          <section className="rounded-[28px] border border-black/10 bg-white p-6 shadow-sm">
+          <section className="rounded-xl border border-black/10 bg-white p-6 shadow-sm">
             <div className="flex items-center justify-between gap-3">
               <div>
-                <h2 className="text-xl font-black tracking-tight text-black">Existing products</h2>
+                <h2 className="text-xl font-bold tracking-tight text-black">Existing products</h2>
                 {selectedProduct ? (
                   <p className="mt-1 text-sm leading-6 text-black/55">
                     Selected: {selectedProduct.name}
@@ -1322,7 +1287,7 @@ export default function AdminProductsManager() {
                 ) : null}
               </div>
               <div className="flex flex-wrap items-center justify-end gap-2">
-                <span className="rounded-full bg-black/5 px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-black/55">
+                <span className="rounded-md bg-black/5 px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-black/55">
                   {productsState.total} items
                 </span>
                 <button
@@ -1334,7 +1299,7 @@ export default function AdminProductsManager() {
                     deletingProductId === selectedProduct?.id ||
                     isSubmitting
                   }
-                  className={`rounded-full px-3 py-2 text-xs font-semibold transition disabled:cursor-not-allowed disabled:border-black/10 disabled:bg-black/5 disabled:text-black/30 ${
+                  className={`rounded-md px-3 py-2 text-xs font-semibold transition disabled:cursor-not-allowed disabled:border-black/10 disabled:bg-black/5 disabled:text-black/30 ${
                     selectedProduct?.isActive
                       ? "border border-[#fde68a] bg-[#fffbeb] text-[#92400e] hover:bg-[#fef3c7]"
                       : "border border-[#bbf7d0] bg-[#f0fdf4] text-[#166534] hover:bg-[#dcfce7]"
@@ -1356,7 +1321,7 @@ export default function AdminProductsManager() {
                     isLoadingEditor ||
                     statusUpdatingProductId === selectedProduct?.id
                   }
-                  className="rounded-full border border-black/15 px-3 py-2 text-xs font-semibold text-black transition hover:border-black/35 disabled:cursor-not-allowed disabled:text-black/30"
+                  className="rounded-md border border-black/15 px-3 py-2 text-xs font-semibold text-black transition hover:border-black/35 disabled:cursor-not-allowed disabled:text-black/30"
                 >
                   {selectedProduct && isLoadingEditor && editingProductId === selectedProduct.id
                     ? "Loading..."
@@ -1374,7 +1339,7 @@ export default function AdminProductsManager() {
                     isSubmitting ||
                     statusUpdatingProductId === selectedProduct?.id
                   }
-                  className="rounded-full border border-[#fecaca] bg-[#fff1f2] px-3 py-2 text-xs font-semibold text-[#b91c1c] transition hover:bg-[#ffe4e6] disabled:cursor-not-allowed disabled:border-black/10 disabled:bg-black/5 disabled:text-black/30"
+                  className="rounded-md border border-[#fecaca] bg-[#fff1f2] px-3 py-2 text-xs font-semibold text-[#b91c1c] transition hover:bg-[#ffe4e6] disabled:cursor-not-allowed disabled:border-black/10 disabled:bg-black/5 disabled:text-black/30"
                 >
                   {selectedProduct && deletingProductId === selectedProduct.id
                     ? "Deleting..."
@@ -1384,26 +1349,26 @@ export default function AdminProductsManager() {
             </div>
 
             {productsState.status === "loading" ? (
-              <div className="mt-5 rounded-2xl border border-dashed border-black/15 bg-[#fafafa] px-4 py-8 text-center text-sm text-black/45">
+              <div className="mt-5 rounded-md border border-dashed border-black/15 bg-[#fafafa] px-4 py-8 text-center text-sm text-black/45">
                 Syncing products from the database...
               </div>
             ) : null}
 
             {productsState.status === "error" ? (
-              <div className="mt-5 rounded-2xl border border-[#fecaca] bg-[#fff1f2] px-4 py-4 text-sm text-[#b91c1c]">
+              <div className="mt-5 rounded-md border border-[#fecaca] bg-[#fff1f2] px-4 py-4 text-sm text-[#b91c1c]">
                 {productsState.error}
               </div>
             ) : null}
 
             {productsState.status !== "error" ? (
               <div className="mt-5 grid max-h-[560px] gap-3 overflow-y-auto pr-1">
-                <div className="sticky top-0 z-10 rounded-2xl border border-black/10 bg-white p-3 shadow-sm">
+                <div className="sticky top-0 z-10 rounded-md border border-black/10 bg-white p-3 shadow-sm">
                   <input
                     type="text"
                     value={existingProductsSearch}
                     onChange={(event) => setExistingProductsSearch(event.target.value)}
                     placeholder="Search existing products..."
-                    className="w-full rounded-2xl border border-black/12 bg-[#fafafa] px-4 py-3 text-sm text-black outline-none transition focus:border-black/35"
+                    className="w-full rounded-md border border-black/12 bg-[#fafafa] px-4 py-3 text-sm text-black outline-none transition focus:border-black/35"
                   />
                 </div>
 
@@ -1412,7 +1377,7 @@ export default function AdminProductsManager() {
                     type="button"
                     key={product.id}
                     onClick={() => setSelectedProductId(product.id)}
-                    className={`w-full rounded-2xl border p-4 text-left transition ${
+                    className={`w-full rounded-md border p-4 text-left transition ${
                       selectedProductId === product.id
                         ? "border-black bg-white shadow-sm"
                         : "border-black/10 bg-[#fafafa] hover:border-black/25"
@@ -1426,7 +1391,7 @@ export default function AdminProductsManager() {
                         </p>
                       </div>
                       <span
-                        className={`rounded-full px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] ${
+                        className={`rounded-md px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] ${
                           product.isActive
                             ? "bg-[#ecfdf3] text-[#166534]"
                             : "bg-[#f3f4f6] text-[#4b5563]"
@@ -1442,7 +1407,7 @@ export default function AdminProductsManager() {
                     </div>
                     {editingProductId === product.id ? (
                       <div className="mt-4">
-                        <span className="inline-flex items-center rounded-full bg-black px-3 py-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-white">
+                        <span className="inline-flex items-center rounded-md bg-black px-3 py-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-white">
                           Editing
                         </span>
                       </div>
@@ -1451,7 +1416,7 @@ export default function AdminProductsManager() {
                 ))}
 
                 {productsState.status === "success" && filteredExistingProducts.length === 0 ? (
-                  <div className="rounded-2xl border border-dashed border-black/15 bg-[#fafafa] px-4 py-8 text-center text-sm text-black/45">
+                  <div className="rounded-md border border-dashed border-black/15 bg-[#fafafa] px-4 py-8 text-center text-sm text-black/45">
                     {productsState.items.length === 0
                       ? "No products exist in the database yet."
                       : "No products match your search."}
@@ -1462,6 +1427,6 @@ export default function AdminProductsManager() {
           </section>
         </aside>
       </div>
-    </main>
+    </div>
   );
 }

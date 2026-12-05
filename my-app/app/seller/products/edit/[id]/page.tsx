@@ -161,7 +161,7 @@ export default function EditProductPage({ params }: { params: Promise<{ id: stri
         return (
             <div className="text-center py-20">
                 <p className="text-red-400 font-bold">{error}</p>
-                <button onClick={() => router.push('/seller/products')} className="mt-4 text-sm font-bold text-orange-400">
+                <button onClick={() => router.push('/seller/products')} className="mt-4 text-sm font-bold text-blue-400">
                     Back to products
                 </button>
             </div>
@@ -205,7 +205,7 @@ export default function EditProductPage({ params }: { params: Promise<{ id: stri
                             required
                             value={name}
                             onChange={(e) => setName(e.target.value)}
-                            className="w-full bg-white border border-gray-200 rounded-lg px-4 py-2.5 text-sm text-gray-900 focus:border-orange-400 focus:ring-2 focus:ring-orange-100 outline-none transition-all"
+                            className="w-full bg-white border border-gray-200 rounded-lg px-4 py-2.5 text-sm text-gray-900 focus:border-blue-400 focus:ring-2 focus:ring-blue-100 outline-none transition-all"
                         />
                     </div>
 
@@ -216,7 +216,7 @@ export default function EditProductPage({ params }: { params: Promise<{ id: stri
                                 type="text"
                                 value={slug}
                                 onChange={(e) => handleSlugChange(e.target.value)}
-                                className="w-full bg-white border border-gray-200 rounded-lg px-4 py-2.5 text-sm font-mono text-gray-900 focus:border-orange-400 focus:ring-2 focus:ring-orange-100 outline-none transition-all"
+                                className="w-full bg-white border border-gray-200 rounded-lg px-4 py-2.5 text-sm font-mono text-gray-900 focus:border-blue-400 focus:ring-2 focus:ring-blue-100 outline-none transition-all"
                             />
                         </div>
                         <div>
@@ -225,7 +225,7 @@ export default function EditProductPage({ params }: { params: Promise<{ id: stri
                                 type="text"
                                 value={sku}
                                 onChange={(e) => setSku(e.target.value)}
-                                className="w-full bg-white border border-gray-200 rounded-lg px-4 py-2.5 text-sm font-mono text-gray-900 focus:border-orange-400 focus:ring-2 focus:ring-orange-100 outline-none transition-all"
+                                className="w-full bg-white border border-gray-200 rounded-lg px-4 py-2.5 text-sm font-mono text-gray-900 focus:border-blue-400 focus:ring-2 focus:ring-blue-100 outline-none transition-all"
                             />
                         </div>
                     </div>
@@ -236,7 +236,7 @@ export default function EditProductPage({ params }: { params: Promise<{ id: stri
                             rows={4}
                             value={description}
                             onChange={(e) => setDescription(e.target.value)}
-                            className="w-full bg-white border border-gray-200 rounded-lg px-4 py-2.5 text-sm text-gray-900 resize-none focus:border-orange-400 focus:ring-2 focus:ring-orange-100 outline-none transition-all"
+                            className="w-full bg-white border border-gray-200 rounded-lg px-4 py-2.5 text-sm text-gray-900 resize-none focus:border-blue-400 focus:ring-2 focus:ring-blue-100 outline-none transition-all"
                         />
                     </div>
 
@@ -250,7 +250,7 @@ export default function EditProductPage({ params }: { params: Promise<{ id: stri
                                 step="1000"
                                 value={basePrice}
                                 onChange={(e) => setBasePrice(e.target.value)}
-                                className="w-full bg-white border border-gray-200 rounded-lg px-4 py-2.5 text-sm text-gray-900 focus:border-orange-400 focus:ring-2 focus:ring-orange-100 outline-none transition-all"
+                                className="w-full bg-white border border-gray-200 rounded-lg px-4 py-2.5 text-sm text-gray-900 focus:border-blue-400 focus:ring-2 focus:ring-blue-100 outline-none transition-all"
                             />
                         </div>
                         <div>
@@ -258,7 +258,7 @@ export default function EditProductPage({ params }: { params: Promise<{ id: stri
                             <select
                                 value={categoryId}
                                 onChange={(e) => setCategoryId(e.target.value)}
-                                className="w-full bg-white border border-gray-200 rounded-lg px-4 py-2.5 text-sm text-gray-900 focus:border-orange-400 focus:ring-2 focus:ring-orange-100 outline-none transition-all cursor-pointer"
+                                className="w-full bg-white border border-gray-200 rounded-lg px-4 py-2.5 text-sm text-gray-900 focus:border-blue-400 focus:ring-2 focus:ring-blue-100 outline-none transition-all cursor-pointer"
                             >
                                 {CATEGORIES.map((c) => (
                                     <option key={c.id} value={c.id}>{c.label}</option>
@@ -271,7 +271,7 @@ export default function EditProductPage({ params }: { params: Promise<{ id: stri
                         <button
                             type="button"
                             onClick={() => setIsActive(!isActive)}
-                            className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${isActive ? 'bg-orange-500' : 'bg-gray-200'}`}
+                            className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${isActive ? 'bg-blue-500' : 'bg-gray-200'}`}
                         >
                             <span className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${isActive ? 'translate-x-6' : 'translate-x-1'}`} />
                         </button>
@@ -306,7 +306,7 @@ export default function EditProductPage({ params }: { params: Promise<{ id: stri
                                     type="button"
                                     onClick={() => fileInputRef.current?.click()}
                                     disabled={imageUploading}
-                                    className="text-xs font-semibold text-orange-500 hover:text-orange-600 transition-colors disabled:opacity-50"
+                                    className="text-xs font-semibold text-blue-500 hover:text-blue-600 transition-colors disabled:opacity-50"
                                 >
                                     {imageUploading ? 'Uploading...' : 'Replace image'}
                                 </button>
@@ -324,10 +324,10 @@ export default function EditProductPage({ params }: { params: Promise<{ id: stri
                             type="button"
                             onClick={() => fileInputRef.current?.click()}
                             disabled={imageUploading}
-                            className="w-full border-2 border-dashed border-gray-200 rounded-xl p-8 flex flex-col items-center gap-2 hover:border-orange-400 hover:bg-orange-50 transition-all disabled:opacity-50 cursor-pointer"
+                            className="w-full border-2 border-dashed border-gray-200 rounded-xl p-8 flex flex-col items-center gap-2 hover:border-blue-400 hover:bg-blue-50 transition-all disabled:opacity-50 cursor-pointer"
                         >
                             {imageUploading ? (
-                                <div className="h-6 w-6 border-2 border-orange-500 border-t-transparent rounded-full animate-spin" />
+                                <div className="h-6 w-6 border-2 border-blue-500 border-t-transparent rounded-full animate-spin" />
                             ) : (
                                 <svg className="h-8 w-8 text-gray-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
@@ -348,7 +348,7 @@ export default function EditProductPage({ params }: { params: Promise<{ id: stri
                         <button
                             type="button"
                             onClick={addVariant}
-                            className="text-xs font-semibold text-orange-500 hover:text-orange-600 uppercase tracking-wider transition-colors"
+                            className="text-xs font-semibold text-blue-500 hover:text-blue-600 uppercase tracking-wider transition-colors"
                         >
                             + Add Variant
                         </button>
@@ -373,25 +373,25 @@ export default function EditProductPage({ params }: { params: Promise<{ id: stri
                                     <label className="block text-[10px] font-semibold text-gray-500 uppercase tracking-wider mb-1">SKU</label>
                                     <input type="text" value={variant.sku} onChange={(e) => updateVariant(index, 'sku', e.target.value)}
                                         placeholder="SKU-VAR1"
-                                        className="w-full bg-white border border-gray-200 rounded-lg px-3 py-2 text-xs font-mono text-gray-900 focus:border-orange-400 outline-none transition-all" />
+                                        className="w-full bg-white border border-gray-200 rounded-lg px-3 py-2 text-xs font-mono text-gray-900 focus:border-blue-400 outline-none transition-all" />
                                 </div>
                                 <div>
                                     <label className="block text-[10px] font-semibold text-gray-500 uppercase tracking-wider mb-1">Size</label>
                                     <input type="text" value={variant.size} onChange={(e) => updateVariant(index, 'size', e.target.value)}
                                         placeholder="M"
-                                        className="w-full bg-white border border-gray-200 rounded-lg px-3 py-2 text-xs text-gray-900 focus:border-orange-400 outline-none transition-all" />
+                                        className="w-full bg-white border border-gray-200 rounded-lg px-3 py-2 text-xs text-gray-900 focus:border-blue-400 outline-none transition-all" />
                                 </div>
                                 <div>
                                     <label className="block text-[10px] font-semibold text-gray-500 uppercase tracking-wider mb-1">Color</label>
                                     <input type="text" value={variant.color} onChange={(e) => updateVariant(index, 'color', e.target.value)}
                                         placeholder="Black"
-                                        className="w-full bg-white border border-gray-200 rounded-lg px-3 py-2 text-xs text-gray-900 focus:border-orange-400 outline-none transition-all" />
+                                        className="w-full bg-white border border-gray-200 rounded-lg px-3 py-2 text-xs text-gray-900 focus:border-blue-400 outline-none transition-all" />
                                 </div>
                                 <div>
                                     <label className="block text-[10px] font-semibold text-gray-500 uppercase tracking-wider mb-1">Price Override</label>
                                     <input type="number" min="0" value={variant.priceOverride} onChange={(e) => updateVariant(index, 'priceOverride', e.target.value)}
                                         placeholder="Base price"
-                                        className="w-full bg-white border border-gray-200 rounded-lg px-3 py-2 text-xs text-gray-900 focus:border-orange-400 outline-none transition-all" />
+                                        className="w-full bg-white border border-gray-200 rounded-lg px-3 py-2 text-xs text-gray-900 focus:border-blue-400 outline-none transition-all" />
                                 </div>
                             </div>
                         </div>
@@ -414,7 +414,7 @@ export default function EditProductPage({ params }: { params: Promise<{ id: stri
                     <button
                         type="submit"
                         disabled={saving || imageUploading}
-                        className="bg-orange-500 hover:bg-orange-600 text-white px-8 py-2.5 rounded-lg font-semibold text-sm transition-all disabled:opacity-50 shadow-sm"
+                        className="bg-[#030213] hover:bg-[#030213]/90 text-white px-8 py-2.5 rounded-lg font-semibold text-sm transition-all disabled:opacity-50 shadow-sm"
                     >
                         {saving ? (
                             <span className="flex items-center gap-2">

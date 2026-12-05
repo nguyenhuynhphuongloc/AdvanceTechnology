@@ -25,7 +25,7 @@ export function ShopCard({ shop }: ShopCardProps) {
             className="w-14 h-14 rounded-lg object-cover bg-gray-100 border border-gray-100 shrink-0"
           />
           <div className="min-w-0 flex-1">
-            <h3 className="text-sm font-semibold text-gray-900 truncate group-hover:text-orange-600 transition-colors">
+            <h3 className="text-sm font-semibold text-gray-900 truncate group-hover:text-blue-600 transition-colors">
               {shop.name}
             </h3>
             <span className={`inline-block text-[10px] font-medium px-1.5 py-0.5 rounded mt-1 ${statusColors[shop.status] ?? 'bg-gray-100 text-gray-600'}`}>

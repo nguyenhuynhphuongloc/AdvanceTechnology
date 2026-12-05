@@ -143,7 +143,7 @@ export default function SellerInventoryPage() {
             ) : error ? (
                 <div className="py-20 text-center">
                     <p className="text-red-600 font-semibold">{error}</p>
-                    <button onClick={() => load()} className="mt-4 text-sm font-semibold text-orange-600 hover:text-orange-700">
+                    <button onClick={() => load()} className="mt-4 text-sm font-semibold text-blue-600 hover:text-blue-700">
                         Try again
                     </button>
                 </div>
@@ -198,7 +198,7 @@ export default function SellerInventoryPage() {
                                             <td className="px-4 py-3.5">
                                                 <button
                                                     onClick={() => openEdit(item)}
-                                                    className="text-xs font-semibold text-orange-600 hover:text-orange-700 transition-colors"
+                                                    className="text-xs font-semibold text-blue-600 hover:text-blue-700 transition-colors"
                                                 >
                                                     Edit
                                                 </button>
@@ -248,7 +248,7 @@ export default function SellerInventoryPage() {
                         <button
                             onClick={handleSaveEdit}
                             disabled={saving}
-                            className="px-4 py-2 rounded-lg bg-orange-500 hover:bg-orange-600 text-white text-sm font-semibold transition-all disabled:opacity-50"
+                            className="px-4 py-2 rounded-lg bg-[#030213] hover:bg-[#030213]/90 text-white text-sm font-semibold transition-all disabled:opacity-50"
                         >
                             {saving ? 'Saving...' : 'Save'}
                         </button>
@@ -263,7 +263,7 @@ export default function SellerInventoryPage() {
                             min="0"
                             value={editStock}
                             onChange={(e) => setEditStock(e.target.value)}
-                            className="w-full bg-white border border-gray-200 rounded-lg px-4 py-2.5 text-sm text-gray-900 focus:border-orange-400 focus:ring-2 focus:ring-orange-100 outline-none transition-all"
+                            className="w-full bg-white border border-gray-200 rounded-lg px-4 py-2.5 text-sm text-gray-900 focus:border-blue-400 focus:ring-2 focus:ring-blue-100 outline-none transition-all"
                         />
                     </div>
                     <div>
@@ -273,7 +273,7 @@ export default function SellerInventoryPage() {
                             min="0"
                             value={editThreshold}
                             onChange={(e) => setEditThreshold(e.target.value)}
-                            className="w-full bg-white border border-gray-200 rounded-lg px-4 py-2.5 text-sm text-gray-900 focus:border-orange-400 focus:ring-2 focus:ring-orange-100 outline-none transition-all"
+                            className="w-full bg-white border border-gray-200 rounded-lg px-4 py-2.5 text-sm text-gray-900 focus:border-blue-400 focus:ring-2 focus:ring-blue-100 outline-none transition-all"
                         />
                         <p className="text-[10px] text-gray-400 mt-1">Alert when available stock falls below this number</p>
                     </div>

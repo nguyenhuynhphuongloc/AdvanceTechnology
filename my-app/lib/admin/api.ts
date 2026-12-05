@@ -473,14 +473,15 @@ export function updateAdminShopOrderStatus(
 
 // ─── Seller Profiles ─────────────────────────────────────────────────────────────
 
-export function fetchAdminSellerProfiles(
+export async function fetchAdminSellerProfiles(
   token: string,
   query?: { page?: number; limit?: number; status?: string },
-) {
-  return adminRequest<AdminSellerProfileListResponse>('/api/v1/admin/seller-profiles', {
+): Promise<AdminSellerProfileListResponse> {
+  const result = await adminRequest<AdminSellerProfile[] | AdminSellerProfileListResponse>('/api/v1/admin/seller-profiles', {
     token,
     query,
   });
+  return Array.isArray(result) ? { items: result, total: result.length } : result;
 }
 
 export function fetchAdminSellerProfileDetail(token: string, id: string) {

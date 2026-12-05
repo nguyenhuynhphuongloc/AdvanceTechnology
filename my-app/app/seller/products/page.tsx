@@ -104,7 +104,7 @@ export default function SellerProductsPage() {
                 action={
                     <Link
                         href="/seller/products/new"
-                        className="bg-orange-500 hover:bg-orange-600 text-white px-5 py-2.5 rounded-lg font-semibold text-sm transition-all shadow-sm"
+                        className="bg-[#030213] hover:bg-[#030213]/90 text-white px-5 py-2.5 rounded-lg font-semibold text-sm transition-all shadow-sm"
                     >
                         + Add Product
                     </Link>
@@ -117,7 +117,7 @@ export default function SellerProductsPage() {
                     <select
                         value={statusFilter}
                         onChange={(e) => handleStatusChange(e.target.value)}
-                        className="bg-white border border-gray-200 rounded-lg px-3 py-2.5 text-xs font-semibold text-gray-700 focus:border-orange-400 focus:ring-2 focus:ring-orange-100 outline-none cursor-pointer"
+                        className="bg-white border border-gray-200 rounded-lg px-3 py-2.5 text-xs font-semibold text-gray-700 focus:border-blue-400 focus:ring-2 focus:ring-blue-100 outline-none cursor-pointer"
                     >
                         {STATUS_OPTIONS.map((opt) => (
                             <option key={opt.value} value={opt.value}>{opt.label}</option>
@@ -131,7 +131,7 @@ export default function SellerProductsPage() {
             ) : error ? (
                 <div className="py-20 text-center">
                     <p className="text-red-600 font-semibold">{error}</p>
-                    <button onClick={() => load()} className="mt-4 text-sm font-semibold text-orange-600 hover:text-orange-700">
+                    <button onClick={() => load()} className="mt-4 text-sm font-semibold text-blue-600 hover:text-blue-700">
                         Try again
                     </button>
                 </div>
@@ -141,7 +141,7 @@ export default function SellerProductsPage() {
                         title="No products yet"
                         description="Start selling by adding your first product listing."
                         action={
-                            <Link href="/seller/products/new" className="bg-orange-500 hover:bg-orange-600 text-white px-5 py-2.5 rounded-lg font-semibold text-sm transition-all">
+                            <Link href="/seller/products/new" className="bg-[#030213] hover:bg-[#030213]/90 text-white px-5 py-2.5 rounded-lg font-semibold text-sm transition-all">
                                 + Add Product
                             </Link>
                         }
@@ -208,7 +208,7 @@ export default function SellerProductsPage() {
                                                 <div className="flex items-center gap-3">
                                                     <Link
                                                         href={`/seller/products/edit/${product.id}`}
-                                                        className="text-xs font-semibold text-orange-600 hover:text-orange-700 transition-colors"
+                                                        className="text-xs font-semibold text-blue-600 hover:text-blue-700 transition-colors"
                                                     >
                                                         Edit
                                                     </Link>

@@ -114,7 +114,7 @@ export default function SellerOrderDetailPage() {
         return (
             <div className="text-center py-20">
                 <p className="text-red-400 font-bold">{error || 'Order not found'}</p>
-                <button onClick={() => router.push('/seller/orders')} className="mt-4 text-sm font-bold text-orange-400 hover:text-orange-300">
+                <button onClick={() => router.push('/seller/orders')} className="mt-4 text-sm font-bold text-blue-400 hover:text-blue-300">
                     Back to orders
                 </button>
             </div>
@@ -133,16 +133,16 @@ export default function SellerOrderDetailPage() {
             <div className="bg-zinc-900/60 border border-zinc-700/50 rounded-2xl p-6 mb-6">
                 <div className="flex flex-wrap gap-6 items-start">
                     <div>
-                        <p className="text-[10px] font-black uppercase tracking-widest text-zinc-500 mb-2">Status</p>
+                        <p className="text-[10px] font-bold uppercase tracking-widest text-zinc-500 mb-2">Status</p>
                         <SellerStatusBadge status={shopOrder.status} />
                     </div>
                     <div>
-                        <p className="text-[10px] font-black uppercase tracking-widest text-zinc-500 mb-2">Shop Total</p>
-                        <p className="text-2xl font-black text-orange-400">{shopOrder.shopTotal.toLocaleString('vi-VN')}đ</p>
+                        <p className="text-[10px] font-bold uppercase tracking-widest text-zinc-500 mb-2">Shop Total</p>
+                        <p className="text-2xl font-bold text-blue-400">{shopOrder.shopTotal.toLocaleString('vi-VN')}đ</p>
                     </div>
                     <div>
-                        <p className="text-[10px] font-black uppercase tracking-widest text-zinc-500 mb-2">Items</p>
-                        <p className="text-xl font-black">{shopOrder.items?.length ?? 0}</p>
+                        <p className="text-[10px] font-bold uppercase tracking-widest text-zinc-500 mb-2">Items</p>
+                        <p className="text-xl font-bold">{shopOrder.items?.length ?? 0}</p>
                     </div>
                 </div>
 
@@ -151,7 +151,7 @@ export default function SellerOrderDetailPage() {
                         <button
                             onClick={handleConfirm}
                             disabled={processing}
-                            className="bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 px-5 py-2.5 rounded-xl text-xs font-black uppercase tracking-wider hover:bg-emerald-500/20 disabled:opacity-50 transition-all"
+                            className="bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 px-5 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider hover:bg-emerald-500/20 disabled:opacity-50 transition-all"
                         >
                             {processing ? 'Processing...' : 'Confirm Order'}
                         </button>
@@ -160,7 +160,7 @@ export default function SellerOrderDetailPage() {
                         <button
                             onClick={handleShip}
                             disabled={processing}
-                            className="bg-blue-500/10 text-blue-400 border border-blue-500/20 px-5 py-2.5 rounded-xl text-xs font-black uppercase tracking-wider hover:bg-blue-500/20 disabled:opacity-50 transition-all"
+                            className="bg-blue-500/10 text-blue-400 border border-blue-500/20 px-5 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider hover:bg-blue-500/20 disabled:opacity-50 transition-all"
                         >
                             {processing ? 'Processing...' : 'Ship Order'}
                         </button>
@@ -169,7 +169,7 @@ export default function SellerOrderDetailPage() {
                         <button
                             onClick={handleDeliver}
                             disabled={processing}
-                            className="bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 px-5 py-2.5 rounded-xl text-xs font-black uppercase tracking-wider hover:bg-cyan-500/20 disabled:opacity-50 transition-all"
+                            className="bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 px-5 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider hover:bg-cyan-500/20 disabled:opacity-50 transition-all"
                         >
                             {processing ? 'Processing...' : 'Mark Delivered'}
                         </button>
@@ -178,7 +178,7 @@ export default function SellerOrderDetailPage() {
                         <button
                             onClick={handleCancel}
                             disabled={processing}
-                            className="bg-red-500/10 text-red-400 border border-red-500/20 px-5 py-2.5 rounded-xl text-xs font-black uppercase tracking-wider hover:bg-red-500/20 disabled:opacity-50 transition-all"
+                            className="bg-red-500/10 text-red-400 border border-red-500/20 px-5 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider hover:bg-red-500/20 disabled:opacity-50 transition-all"
                         >
                             {processing ? 'Processing...' : 'Cancel Order'}
                         </button>
@@ -200,17 +200,17 @@ export default function SellerOrderDetailPage() {
             {/* Shipping Info */}
             {(shopOrder.trackingNumber || shopOrder.shippingProvider) && (
                 <div className="bg-zinc-900/60 border border-zinc-700/50 rounded-2xl p-6 mb-6">
-                    <h2 className="text-base font-black mb-4">Shipping Information</h2>
+                    <h2 className="text-base font-bold mb-4">Shipping Information</h2>
                     <div className="grid grid-cols-2 gap-6">
                         {shopOrder.shippingProvider && (
                             <div>
-                                <p className="text-[10px] font-black uppercase tracking-widest text-zinc-500 mb-1">Provider</p>
+                                <p className="text-[10px] font-bold uppercase tracking-widest text-zinc-500 mb-1">Provider</p>
                                 <p className="font-bold">{shopOrder.shippingProvider}</p>
                             </div>
                         )}
                         {shopOrder.trackingNumber && (
                             <div>
-                                <p className="text-[10px] font-black uppercase tracking-widest text-zinc-500 mb-1">Tracking Number</p>
+                                <p className="text-[10px] font-bold uppercase tracking-widest text-zinc-500 mb-1">Tracking Number</p>
                                 <p className="font-mono font-bold">{shopOrder.trackingNumber}</p>
                             </div>
                         )}
@@ -220,7 +220,7 @@ export default function SellerOrderDetailPage() {
 
             {/* Items */}
             <div className="bg-zinc-900/60 border border-zinc-700/50 rounded-2xl p-6 mb-6">
-                <h2 className="text-base font-black mb-4">Order Items ({shopOrder.items?.length ?? 0})</h2>
+                <h2 className="text-base font-bold mb-4">Order Items ({shopOrder.items?.length ?? 0})</h2>
                 <div className="space-y-0">
                     {shopOrder.items?.map((item) => (
                         <div key={item.id} className="flex items-center gap-4 py-4 border-b border-zinc-800/40 last:border-0">
@@ -246,7 +246,7 @@ export default function SellerOrderDetailPage() {
                             </div>
                             <div className="text-right flex-shrink-0">
                                 <p className="text-sm font-bold">{item.unitPrice.toLocaleString('vi-VN')}đ × {item.quantity}</p>
-                                <p className="text-sm font-black text-orange-400">{item.lineTotal.toLocaleString('vi-VN')}đ</p>
+                                <p className="text-sm font-bold text-blue-400">{item.lineTotal.toLocaleString('vi-VN')}đ</p>
                             </div>
                         </div>
                     ))}
@@ -255,7 +255,7 @@ export default function SellerOrderDetailPage() {
 
             {/* Financial Summary */}
             <div className="bg-zinc-900/60 border border-zinc-700/50 rounded-2xl p-6 mb-8">
-                <h2 className="text-base font-black mb-4">Financial Summary</h2>
+                <h2 className="text-base font-bold mb-4">Financial Summary</h2>
                 <div className="space-y-2">
                     <div className="flex justify-between text-sm">
                         <span className="text-zinc-500">Subtotal</span>
@@ -266,8 +266,8 @@ export default function SellerOrderDetailPage() {
                         <span className="font-bold">{shopOrder.shippingFee.toLocaleString('vi-VN')}đ</span>
                     </div>
                     <div className="flex justify-between border-t border-zinc-800 pt-2 mt-2">
-                        <span className="font-black text-base">Shop Total</span>
-                        <span className="font-black text-lg text-orange-400">{shopOrder.shopTotal.toLocaleString('vi-VN')}đ</span>
+                        <span className="font-bold text-base">Shop Total</span>
+                        <span className="font-bold text-lg text-blue-400">{shopOrder.shopTotal.toLocaleString('vi-VN')}đ</span>
                     </div>
                 </div>
             </div>

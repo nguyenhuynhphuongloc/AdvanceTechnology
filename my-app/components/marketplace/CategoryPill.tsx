@@ -14,8 +14,8 @@ export function CategoryPill({ category, selected }: CategoryPillProps) {
       href={`/marketplace/products?category=${category.slug}`}
       className={`shrink-0 px-4 py-1.5 rounded-full text-sm font-medium border transition-colors whitespace-nowrap ${
         selected
-          ? 'bg-orange-500 text-white border-orange-500'
-          : 'bg-white text-gray-600 border-gray-200 hover:border-orange-300 hover:text-orange-500'
+          ? 'bg-blue-500 text-white border-blue-500'
+          : 'bg-white text-gray-600 border-gray-200 hover:border-blue-300 hover:text-blue-500'
       }`}
     >
       {category.name}
@@ -36,8 +36,8 @@ export function CategoryFilter({ categories, selectedSlug, className = '' }: Cat
         href="/marketplace/products"
         className={`shrink-0 px-4 py-1.5 rounded-full text-sm font-medium border transition-colors whitespace-nowrap ${
           !selectedSlug
-            ? 'bg-orange-500 text-white border-orange-500'
-            : 'bg-white text-gray-600 border-gray-200 hover:border-orange-300 hover:text-orange-500'
+            ? 'bg-blue-500 text-white border-blue-500'
+            : 'bg-white text-gray-600 border-gray-200 hover:border-blue-300 hover:text-blue-500'
         }`}
       >
         All

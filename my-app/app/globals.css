@@ -1,28 +1,28 @@
 @import "tailwindcss";
 
 :root {
-  --background: #080b11;
-  --foreground: #f4efe8;
-  --surface: rgba(255, 255, 255, 0.05);
-  --surface-strong: rgba(255, 255, 255, 0.08);
-  --surface-muted: rgba(255, 255, 255, 0.03);
-  --border: rgba(255, 255, 255, 0.1);
-  --border-strong: rgba(255, 255, 255, 0.16);
-  --text-muted: rgba(244, 239, 232, 0.68);
-  --text-soft: rgba(244, 239, 232, 0.52);
-  --brand-accent: #f25f4c;
-  --brand-accent-strong: #ff7a54;
-  --brand-accent-contrast: #15110d;
-  --brand-accent-secondary: #d6b089;
+  --background: #ffffff;
+  --foreground: #0a0a0a;
+  --surface: #ffffff;
+  --surface-strong: #f3f3f5;
+  --surface-muted: #f9fafb;
+  --border: rgba(0, 0, 0, 0.1);
+  --border-strong: #d1d5db;
+  --text-muted: #717182;
+  --text-soft: #6b7280;
+  --brand-accent: #030213;
+  --brand-accent-strong: #181727;
+  --brand-accent-contrast: #ffffff;
+  --brand-accent-secondary: #2563eb;
   --success: #3b8f66;
   --danger: #b5473d;
   
   --shadow-premium: 0 28px 90px rgba(0, 0, 0, 0.3);
   
   --radius-max: 9999px;
-  --radius-xl: 28px;
-  --radius-lg: 22px;
-  --radius-md: 16px;
+  --radius-xl: 12px;
+  --radius-lg: 10px;
+  --radius-md: 8px;
 
   --space-1: 0.25rem;
   --space-2: 0.5rem;
@@ -39,19 +39,19 @@
   --ui-radius-lg: 1rem;
   --ui-radius-xl: 1.25rem;
 
-  --ui-focus: 0 0 0 4px rgba(242, 95, 76, 0.18);
+  --ui-focus: 0 0 0 3px rgba(113, 113, 130, 0.4);
   --ui-shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.08);
   --ui-shadow-md: 0 16px 40px rgba(15, 23, 42, 0.12);
 
-  --admin-bg: #f7f8fb;
+  --admin-bg: #ffffff;
   --admin-surface: #ffffff;
-  --admin-surface-muted: #f1f5f9;
-  --admin-border: #dbe2ea;
-  --admin-text: #0f172a;
-  --admin-muted: #64748b;
-  --admin-soft: #94a3b8;
-  --admin-accent: #2563eb;
-  --admin-accent-soft: #dbeafe;
+  --admin-surface-muted: #f3f3f5;
+  --admin-border: rgba(0, 0, 0, 0.1);
+  --admin-text: #0a0a0a;
+  --admin-muted: #717182;
+  --admin-soft: #717182;
+  --admin-accent: #030213;
+  --admin-accent-soft: #f1f1f3;
   --warning: #c27803;
 }
 
@@ -96,46 +96,15 @@
   --radius-lg: var(--radius-lg);
   --radius-md: var(--radius-md);
 
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, monospace;
 }
 
-* {
-  box-sizing: border-box;
-}
-
-html {
-  background: var(--background);
-}
-
-body {
-  margin: 0;
-  background:
-    radial-gradient(circle at top, rgba(242, 95, 76, 0.18), transparent 34%),
-    linear-gradient(180deg, #0a1018 0%, #0b1220 42%, #080b11 100%);
-  color: var(--foreground);
-  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
-}
-
-a {
-  color: inherit;
-}
-
-img {
-  display: block;
-  max-width: 100%;
-}
-
-button,
-input,
-select,
-textarea {
-  font: inherit;
-}
-
-:focus-visible {
-  outline: 2px solid transparent;
-  box-shadow: var(--ui-focus);
+@layer base {
+  * { box-sizing: border-box; border-color: var(--border); }
+  html { background: var(--background); }
+  body { margin: 0; background: var(--background); color: var(--foreground); font-family: ui-sans-serif, system-ui, sans-serif; }
+  :focus-visible { outline: 2px solid #717182; outline-offset: 3px; }
 }
 
 .admin-shell {
@@ -144,7 +113,7 @@ textarea {
 }
 
 .seller-shell {
-  background: #f7f8fa;
+  background: #f9fafb;
   color: #111827;
   min-height: 100vh;
 }
@@ -163,7 +132,7 @@ textarea {
 .admin-surface {
   background: var(--admin-surface);
   border: 1px solid var(--admin-border);
-  border-radius: var(--ui-radius-lg);
+  border-radius: 12px;
   box-shadow: var(--ui-shadow-sm);
 }
 

@@ -1,0 +1,41 @@
+name: velin-commerce
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: velin_commerce
+      POSTGRES_PASSWORD: velin_local_only
+      POSTGRES_DB: velin_commerce_dev
+    ports:
+      - "127.0.0.1:15432:5432"
+    volumes:
+      - commerce_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U velin_commerce -d velin_commerce_dev"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "127.0.0.1:16379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  backend:
+    build: .
+    env_file: .env
+    environment:
+      DATABASE_URL: postgres://velin_commerce:velin_local_only@postgres:5432/velin_commerce_dev?ssl_mode=disable
+      REDIS_URL: redis://redis:6379
+    ports:
+      - "127.0.0.1:19000:9000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+volumes:
+  commerce_pgdata:

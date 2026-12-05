@@ -20,7 +20,7 @@ export function buttonClassName({
   className?: string;
 } = {}) {
   const variants: Record<ButtonVariant, string> = {
-    default: 'bg-[#030213] !text-white [color:white] hover:bg-[#030213]/90 hover:!text-white hover:[color:white] focus:!text-white focus:[color:white] focus-visible:!text-white focus-visible:[color:white] active:!text-white active:[color:white] visited:!text-white visited:[color:white] [&_*]:!text-white [&_*]:[color:white]',
+    default: 'bg-[#030213] text-white hover:bg-[#030213]/90',
     outline: 'border border-gray-200 bg-white text-gray-900 hover:bg-gray-50',
     ghost: 'text-gray-900 hover:bg-gray-100',
     secondary: 'bg-gray-100 text-gray-900 hover:bg-gray-200',
@@ -58,7 +58,7 @@ export function Card({ className = '', children }: { className?: string; childre
 }
 
 export function CardHeader({ className = '', children }: { className?: string; children: ReactNode }) {
-  return <div className={cn('grid auto-rows-min items-start gap-1.5 px-6 pt-6', className)}>{children}</div>;
+  return <div className={cn('flex flex-col gap-1.5 px-6 pt-6', className)}>{children}</div>;
 }
 
 export function CardTitle({ className = '', children }: { className?: string; children: ReactNode }) {

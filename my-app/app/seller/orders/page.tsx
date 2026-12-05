@@ -135,7 +135,7 @@ export default function SellerOrdersPage() {
                         onClick={() => setActiveTab(tab)}
                         className={`px-4 py-2 rounded-lg text-xs font-semibold capitalize transition-all ${
                             activeTab === tab
-                                ? 'bg-orange-50 text-orange-600 border border-orange-200'
+                                ? 'bg-blue-50 text-blue-600 border border-blue-200'
                                 : 'bg-white border border-gray-200 text-gray-500 hover:text-gray-800 hover:bg-gray-50'
                         }`}
                     >
@@ -175,7 +175,7 @@ export default function SellerOrdersPage() {
                                         <td className="px-4 py-3.5">
                                             <Link
                                                 href={`/seller/orders/${order.id}`}
-                                                className="text-sm font-semibold text-gray-900 hover:text-orange-600 transition-colors"
+                                                className="text-sm font-semibold text-gray-900 hover:text-blue-600 transition-colors"
                                             >
                                                 #{order.id.slice(0, 8)}
                                             </Link>

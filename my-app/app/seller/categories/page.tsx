@@ -133,7 +133,7 @@ export default function SellerCategoriesPage() {
         action={
           <button
             onClick={openCreate}
-            className="bg-orange-500 hover:bg-orange-600 text-white px-5 py-2.5 rounded-lg font-semibold text-sm transition-all shadow-sm"
+            className="bg-[#030213] hover:bg-[#030213]/90 text-white px-5 py-2.5 rounded-lg font-semibold text-sm transition-all shadow-sm"
           >
             + Add Category
           </button>
@@ -143,7 +143,7 @@ export default function SellerCategoriesPage() {
       {error ? (
         <div className="py-20 text-center">
           <p className="text-red-600 font-semibold">{error}</p>
-          <button onClick={load} className="mt-4 text-sm font-semibold text-orange-600 hover:text-orange-700">
+          <button onClick={load} className="mt-4 text-sm font-semibold text-blue-600 hover:text-blue-700">
             Try again
           </button>
         </div>
@@ -155,7 +155,7 @@ export default function SellerCategoriesPage() {
             action={
               <button
                 onClick={openCreate}
-                className="bg-orange-500 hover:bg-orange-600 text-white px-5 py-2.5 rounded-lg font-semibold text-sm transition-all"
+                className="bg-[#030213] hover:bg-[#030213]/90 text-white px-5 py-2.5 rounded-lg font-semibold text-sm transition-all"
               >
                 + Add Category
               </button>
@@ -200,7 +200,7 @@ export default function SellerCategoriesPage() {
                     <div className="flex items-center gap-3">
                       <button
                         onClick={() => openEdit(cat)}
-                        className="text-xs font-semibold text-orange-600 hover:text-orange-700 transition-colors"
+                        className="text-xs font-semibold text-blue-600 hover:text-blue-700 transition-colors"
                       >
                         Edit
                       </button>
@@ -235,7 +235,7 @@ export default function SellerCategoriesPage() {
             <button
               onClick={handleSave}
               disabled={saving}
-              className="px-4 py-2 rounded-lg bg-orange-500 hover:bg-orange-600 text-white text-sm font-semibold transition-all disabled:opacity-50"
+              className="px-4 py-2 rounded-lg bg-[#030213] hover:bg-[#030213]/90 text-white text-sm font-semibold transition-all disabled:opacity-50"
             >
               {saving ? 'Saving...' : editCategory ? 'Save Changes' : 'Create Category'}
             </button>
@@ -258,7 +258,7 @@ export default function SellerCategoriesPage() {
               value={name}
               onChange={(e) => handleNameChange(e.target.value)}
               placeholder="e.g. Bánh Mì, Đồ Ăn Vặt"
-              className="w-full bg-white border border-gray-200 rounded-lg px-4 py-2.5 text-sm text-gray-900 focus:border-orange-400 focus:ring-2 focus:ring-orange-100 outline-none transition-all"
+              className="w-full bg-white border border-gray-200 rounded-lg px-4 py-2.5 text-sm text-gray-900 focus:border-blue-400 focus:ring-2 focus:ring-blue-100 outline-none transition-all"
             />
           </div>
           <div>
@@ -271,7 +271,7 @@ export default function SellerCategoriesPage() {
               value={slug}
               onChange={(e) => handleSlugChange(e.target.value)}
               placeholder="banh-mi"
-              className="w-full bg-white border border-gray-200 rounded-lg px-4 py-2.5 text-sm font-mono text-gray-900 focus:border-orange-400 focus:ring-2 focus:ring-orange-100 outline-none transition-all"
+              className="w-full bg-white border border-gray-200 rounded-lg px-4 py-2.5 text-sm font-mono text-gray-900 focus:border-blue-400 focus:ring-2 focus:ring-blue-100 outline-none transition-all"
             />
             <p className="text-[10px] text-gray-400 mt-1">URL: /shop/{slug || 'category-slug'}</p>
           </div>
@@ -284,7 +284,7 @@ export default function SellerCategoriesPage() {
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder="Optional description..."
-              className="w-full bg-white border border-gray-200 rounded-lg px-4 py-2.5 text-sm text-gray-900 resize-none focus:border-orange-400 focus:ring-2 focus:ring-orange-100 outline-none transition-all"
+              className="w-full bg-white border border-gray-200 rounded-lg px-4 py-2.5 text-sm text-gray-900 resize-none focus:border-blue-400 focus:ring-2 focus:ring-blue-100 outline-none transition-all"
             />
           </div>
         </form>

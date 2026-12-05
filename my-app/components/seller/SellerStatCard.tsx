@@ -26,13 +26,13 @@ export default function SellerStatCard({
     const styles = accentMap[accent];
 
     return (
-        <div className={`bg-white border ${styles.border} rounded-xl p-5 shadow-sm`}>
-            <div className={`h-10 w-10 rounded-lg ${styles.bg} flex items-center justify-center mb-4`}>
-                <div className={styles.icon}>{icon}</div>
+        <div className="rounded-xl border border-gray-200 bg-white p-6">
+            <div className="mb-2 flex items-center justify-between gap-4">
+                <p className="text-sm font-medium text-gray-600">{label}</p>
+                <span className={styles.icon}>{icon}</span>
             </div>
-            <p className="text-gray-500 text-xs font-semibold uppercase tracking-wider mb-1">{label}</p>
-            <p className="text-2xl font-black tracking-tight text-gray-900">{value}</p>
-            {subtitle && <p className="text-gray-400 text-xs mt-1">{subtitle}</p>}
+            <p className="text-2xl font-bold text-gray-900">{value}</p>
+            {subtitle && <p className="mt-1 text-sm text-gray-500">{subtitle}</p>}
         </div>
     );
 }

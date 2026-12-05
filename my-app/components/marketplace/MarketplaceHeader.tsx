@@ -84,7 +84,7 @@ export function MarketplaceHeader() {
             <div className="relative">
               <SearchIcon className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" />
               <input
-                type="search"
+                type="search" aria-label="Search products or shops"
                 placeholder="Search products or shops..."
                 className="h-9 w-full rounded-md border border-gray-200 bg-gray-100 px-3 py-1 pl-10 text-sm text-gray-900 shadow-sm placeholder:text-gray-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-400"
                 value={searchQuery}

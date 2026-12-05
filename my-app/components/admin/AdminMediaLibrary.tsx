@@ -171,7 +171,7 @@ export default function AdminMediaLibrary() {
             <p className="text-xs font-semibold uppercase tracking-[0.24em] text-admin-muted">
               Catalog
             </p>
-            <h1 className="mt-2 text-3xl font-black tracking-tight text-admin-text">Media Library</h1>
+            <h1 className="mt-2 text-3xl font-bold tracking-tight text-admin-text">Media Library</h1>
             <p className="mt-2 text-sm text-admin-muted">
               Upload, preview, copy, and safely delete unlinked Cloudinary assets.
             </p>
@@ -206,12 +206,12 @@ export default function AdminMediaLibrary() {
             </label>
           </div>
           {uploadError ? (
-            <div className="mt-4 rounded-2xl border border-[#fecaca] bg-[#fff1f2] px-4 py-3 text-sm font-medium text-[#b91c1c]">
+            <div className="mt-4 rounded-md border border-[#fecaca] bg-[#fff1f2] px-4 py-3 text-sm font-medium text-[#b91c1c]">
               {uploadError}
             </div>
           ) : null}
           {uploadMessage ? (
-            <div className="mt-4 rounded-2xl border border-[#bbf7d0] bg-[#f0fdf4] px-4 py-3 text-sm font-medium text-[#166534]">
+            <div className="mt-4 rounded-md border border-[#bbf7d0] bg-[#f0fdf4] px-4 py-3 text-sm font-medium text-[#166534]">
               {uploadMessage}
             </div>
           ) : null}
@@ -264,7 +264,7 @@ export default function AdminMediaLibrary() {
 
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <span
-                      className={`rounded-full px-3 py-1 text-xs font-semibold uppercase tracking-[0.16em] ${
+                      className={`rounded-md px-3 py-1 text-xs font-semibold uppercase tracking-[0.16em] ${
                         asset.linked
                           ? "bg-[#eff6ff] text-[#1d4ed8]"
                           : "bg-[#f3f4f6] text-[#4b5563]"
@@ -283,7 +283,7 @@ export default function AdminMediaLibrary() {
                       type="button"
                       onClick={() => void handleDelete(asset)}
                       disabled={asset.linked || deletingPublicId === asset.publicId}
-                      className="rounded-full border border-[#fecaca] bg-[#fff1f2] px-3 py-2 text-xs font-semibold text-[#b91c1c] transition hover:bg-[#ffe4e6] disabled:cursor-not-allowed disabled:border-black/10 disabled:bg-black/5 disabled:text-black/30"
+                      className="rounded-md border border-[#fecaca] bg-[#fff1f2] px-3 py-2 text-xs font-semibold text-[#b91c1c] transition hover:bg-[#ffe4e6] disabled:cursor-not-allowed disabled:border-black/10 disabled:bg-black/5 disabled:text-black/30"
                     >
                       {deletingPublicId === asset.publicId ? "Deleting..." : "Delete"}
                     </button>

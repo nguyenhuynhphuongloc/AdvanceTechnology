@@ -107,7 +107,7 @@ export default function SellerShopPage() {
                         {shop.logoUrl ? (
                             <img src={shop.logoUrl} alt={shop.name} className="h-12 w-12 rounded-xl object-cover border border-gray-100" />
                         ) : (
-                            <div className="h-12 w-12 bg-orange-50 rounded-xl flex items-center justify-center text-orange-600 text-lg font-black border border-orange-100">
+                            <div className="h-12 w-12 bg-blue-50 rounded-xl flex items-center justify-center text-blue-600 text-lg font-bold border border-blue-100">
                                 {shop.name.charAt(0).toUpperCase()}
                             </div>
                         )}
@@ -151,7 +151,7 @@ export default function SellerShopPage() {
                                     value={name}
                                     onChange={(e) => handleNameChange(e.target.value)}
                                     placeholder="Your shop name"
-                                    className="w-full bg-white border border-gray-200 rounded-lg px-4 py-2.5 text-sm text-gray-900 focus:border-orange-400 focus:ring-2 focus:ring-orange-100 outline-none transition-all"
+                                    className="w-full bg-white border border-gray-200 rounded-lg px-4 py-2.5 text-sm text-gray-900 focus:border-blue-400 focus:ring-2 focus:ring-blue-100 outline-none transition-all"
                                 />
                             </div>
                             <div>
@@ -162,7 +162,7 @@ export default function SellerShopPage() {
                                     value={slug}
                                     onChange={(e) => setSlug(autoSlugify(e.target.value))}
                                     placeholder="your-shop-slug"
-                                    className="w-full bg-white border border-gray-200 rounded-lg px-4 py-2.5 text-sm font-mono text-gray-900 focus:border-orange-400 focus:ring-2 focus:ring-orange-100 outline-none transition-all"
+                                    className="w-full bg-white border border-gray-200 rounded-lg px-4 py-2.5 text-sm font-mono text-gray-900 focus:border-blue-400 focus:ring-2 focus:ring-blue-100 outline-none transition-all"
                                 />
                                 <p className="text-[10px] text-gray-400 mt-1">marketplace.com/shop/{slug || 'your-slug'}</p>
                             </div>
@@ -175,7 +175,7 @@ export default function SellerShopPage() {
                                 value={description}
                                 onChange={(e) => setDescription(e.target.value)}
                                 placeholder="Describe your shop..."
-                                className="w-full bg-white border border-gray-200 rounded-lg px-4 py-2.5 text-sm text-gray-900 resize-none focus:border-orange-400 focus:ring-2 focus:ring-orange-100 outline-none transition-all"
+                                className="w-full bg-white border border-gray-200 rounded-lg px-4 py-2.5 text-sm text-gray-900 resize-none focus:border-blue-400 focus:ring-2 focus:ring-blue-100 outline-none transition-all"
                             />
                         </div>
                     </div>
@@ -192,7 +192,7 @@ export default function SellerShopPage() {
                                     value={contactEmail}
                                     onChange={(e) => setContactEmail(e.target.value)}
                                     placeholder="contact@shop.com"
-                                    className="w-full bg-white border border-gray-200 rounded-lg px-4 py-2.5 text-sm text-gray-900 focus:border-orange-400 focus:ring-2 focus:ring-orange-100 outline-none transition-all"
+                                    className="w-full bg-white border border-gray-200 rounded-lg px-4 py-2.5 text-sm text-gray-900 focus:border-blue-400 focus:ring-2 focus:ring-blue-100 outline-none transition-all"
                                 />
                             </div>
                             <div>
@@ -202,7 +202,7 @@ export default function SellerShopPage() {
                                     value={contactPhone}
                                     onChange={(e) => setContactPhone(e.target.value)}
                                     placeholder="+84 123 456 789"
-                                    className="w-full bg-white border border-gray-200 rounded-lg px-4 py-2.5 text-sm text-gray-900 focus:border-orange-400 focus:ring-2 focus:ring-orange-100 outline-none transition-all"
+                                    className="w-full bg-white border border-gray-200 rounded-lg px-4 py-2.5 text-sm text-gray-900 focus:border-blue-400 focus:ring-2 focus:ring-blue-100 outline-none transition-all"
                                 />
                             </div>
                         </div>
@@ -214,7 +214,7 @@ export default function SellerShopPage() {
                                 value={address}
                                 onChange={(e) => setAddress(e.target.value)}
                                 placeholder="123 Main St, District 1, HCMC"
-                                className="w-full bg-white border border-gray-200 rounded-lg px-4 py-2.5 text-sm text-gray-900 focus:border-orange-400 focus:ring-2 focus:ring-orange-100 outline-none transition-all"
+                                className="w-full bg-white border border-gray-200 rounded-lg px-4 py-2.5 text-sm text-gray-900 focus:border-blue-400 focus:ring-2 focus:ring-blue-100 outline-none transition-all"
                             />
                         </div>
                     </div>
@@ -231,7 +231,7 @@ export default function SellerShopPage() {
                                     value={logoUrl}
                                     onChange={(e) => setLogoUrl(e.target.value)}
                                     placeholder="https://example.com/logo.png"
-                                    className="w-full bg-white border border-gray-200 rounded-lg px-4 py-2.5 text-sm font-mono text-gray-900 focus:border-orange-400 focus:ring-2 focus:ring-orange-100 outline-none transition-all"
+                                    className="w-full bg-white border border-gray-200 rounded-lg px-4 py-2.5 text-sm font-mono text-gray-900 focus:border-blue-400 focus:ring-2 focus:ring-blue-100 outline-none transition-all"
                                 />
                                 {logoUrl && (
                                     <div className="mt-2">
@@ -246,7 +246,7 @@ export default function SellerShopPage() {
                                     value={bannerUrl}
                                     onChange={(e) => setBannerUrl(e.target.value)}
                                     placeholder="https://example.com/banner.png"
-                                    className="w-full bg-white border border-gray-200 rounded-lg px-4 py-2.5 text-sm font-mono text-gray-900 focus:border-orange-400 focus:ring-2 focus:ring-orange-100 outline-none transition-all"
+                                    className="w-full bg-white border border-gray-200 rounded-lg px-4 py-2.5 text-sm font-mono text-gray-900 focus:border-blue-400 focus:ring-2 focus:ring-blue-100 outline-none transition-all"
                                 />
                                 {bannerUrl && (
                                     <div className="mt-2">
@@ -262,7 +262,7 @@ export default function SellerShopPage() {
                         <button
                             type="submit"
                             disabled={saving}
-                            className="bg-orange-500 hover:bg-orange-600 text-white px-6 py-2.5 rounded-lg font-semibold text-sm transition-all disabled:opacity-50 disabled:cursor-not-allowed shadow-sm"
+                            className="bg-[#030213] hover:bg-[#030213]/90 text-white px-6 py-2.5 rounded-lg font-semibold text-sm transition-all disabled:opacity-50 disabled:cursor-not-allowed shadow-sm"
                         >
                             {saving ? (
                                 <span className="flex items-center gap-2">

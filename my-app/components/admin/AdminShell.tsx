@@ -159,11 +159,14 @@ const adminNavItems: AdminNavItem[] = [
   { href: ADMIN_ADMINS_PATH, label: "Admins", group: "Users & Sellers", icon: "userCog", noApi: true },
   // Stores
   { href: ADMIN_STORES_PATH, label: "All Stores", group: "Stores", icon: "store" },
-  { href: ADMIN_SHOP_APPROVALS_PATH, label: "Shop Approvals", group: "Stores", icon: "checkCircle" },
+  { href: ADMIN_SHOP_APPROVALS_PATH, label: "Shop Approvals", group: "Moderation", icon: "checkCircle" },
   // Moderation
   { href: ADMIN_PRODUCT_APPROVALS_PATH, label: "Product Approvals", group: "Moderation", icon: "packageCheck" },
   { href: "/admin/reports", label: "Reports", group: "Moderation", icon: "fileText", noApi: true },
-  { href: "/admin/categories", label: "Categories", group: "Moderation", icon: "tag" },
+  { href: "/admin/products", label: "Products", group: "Catalog", icon: "package" },
+  { href: "/admin/categories", label: "Categories", group: "Catalog", icon: "tag" },
+  { href: "/admin/inventory", label: "Inventory", group: "Catalog", icon: "warehouse" },
+  { href: "/admin/media-library", label: "Media Library", group: "Catalog", icon: "image" },
   // Commerce
   { href: "/admin/orders", label: "Orders", group: "Commerce", icon: "shoppingCart" },
   { href: "/admin/shop-orders", label: "Shop Orders", group: "Commerce", icon: "package" },
@@ -210,7 +213,7 @@ function AdminLogoutButton() {
     <button
       type="button"
       onClick={handleLogout}
-      title="Logout"
+      title="Logout" aria-label="Logout"
       className="flex h-9 w-9 items-center justify-center rounded-lg border border-admin-border text-admin-muted transition hover:border-red-200 hover:bg-red-50 hover:text-red-600"
     >
       {icons.logout}
@@ -224,7 +227,7 @@ function NavLink({ item, isActive }: { item: AdminNavItem; isActive: boolean }) 
     <Link
       href={item.href}
       className={[
-        "flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium transition",
+        "flex items-center gap-2.5 rounded-md px-2 py-2 text-sm font-normal transition",
         isActive
           ? "bg-admin-accent-soft text-admin-accent"
           : "text-admin-muted hover:bg-admin-surface-muted hover:text-admin-text",
@@ -260,25 +263,19 @@ function AdminChrome({ children }: { children: ReactNode }) {
   return (
     <div className="admin-shell flex min-h-screen text-admin-text">
       {/* ── Sidebar ── */}
-      <aside className="hidden w-64 shrink-0 border-r border-admin-border bg-admin-surface lg:flex lg:flex-col">
+      <aside className="hidden w-64 shrink-0 border-r border-admin-border bg-[#fafafa] lg:sticky lg:top-0 lg:h-screen lg:flex lg:flex-col">
         {/* Logo */}
         <div className="flex items-center gap-3 border-b border-admin-border px-5 py-4">
           <Link href="/admin" className="flex items-center gap-3 min-w-0">
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-admin-accent text-xs font-bold text-white">
-              AT
-            </span>
-            <span className="min-w-0">
-              <span className="block truncate text-sm font-bold tracking-tight text-admin-text">Admin Console</span>
-              <span className="block text-xs text-admin-muted">Advance Technology</span>
-            </span>
+            <span><span className="block text-lg font-bold text-admin-text">Admin Panel</span><span className="block text-xs text-admin-muted">Marketplace Management</span></span>
           </Link>
         </div>
 
         {/* Nav groups */}
-        <nav className="flex-1 overflow-y-auto px-3 py-4 space-y-5">
+        <nav className="flex-1 overflow-y-auto px-2 py-2 space-y-3">
           {groups.map((group) => (
             <div key={group}>
-              <p className="mb-1 px-3 text-[10px] font-semibold uppercase tracking-widest text-admin-soft">
+              <p className="mb-1 px-2 py-2 text-xs font-medium text-admin-soft">
                 {group}
               </p>
               <div className="space-y-0.5">
@@ -311,7 +308,7 @@ function AdminChrome({ children }: { children: ReactNode }) {
       <div className="flex min-w-0 flex-1 flex-col">
         {/* Topbar */}
         <header className="sticky top-0 z-40 border-b border-admin-border bg-admin-surface/95 backdrop-blur">
-          <div className="flex h-14 items-center gap-3 px-4 lg:px-6">
+          <div className="flex h-16 items-center gap-4 px-4 lg:px-6">
             {/* Breadcrumb */}
             <div className="hidden min-w-0 flex-1 items-center gap-1 text-xs font-medium text-admin-muted sm:flex">
               <Link href="/admin" className="shrink-0 hover:text-admin-text">Admin</Link>
@@ -322,7 +319,7 @@ function AdminChrome({ children }: { children: ReactNode }) {
                 </span>
               ))}
             </div>
-            <span className="flex-1 sm:hidden" />
+            <Link href="/admin" className="flex-1 text-sm font-semibold sm:hidden">Admin Panel</Link>
 
             {/* Right controls */}
             <div className="flex items-center gap-2">
@@ -334,8 +331,8 @@ function AdminChrome({ children }: { children: ReactNode }) {
                   </svg>
                   <input
                     name="search"
-                    placeholder="Search users…"
-                    className="h-8 w-52 rounded-lg border border-admin-border bg-admin-surface-muted pl-8 pr-3 text-xs text-admin-text outline-none transition focus:border-admin-accent focus:bg-white"
+                    placeholder="Search admin..." aria-label="Search users"
+                    className="h-9 w-72 rounded-md border border-admin-border bg-admin-surface-muted pl-8 pr-3 text-xs text-admin-text outline-none transition focus:border-admin-accent focus:bg-white"
                   />
                 </div>
               </form>
@@ -344,7 +341,7 @@ function AdminChrome({ children }: { children: ReactNode }) {
               <Link
                 href="/admin/notifications"
                 className="relative flex h-9 w-9 items-center justify-center rounded-lg border border-admin-border text-admin-muted transition hover:bg-admin-surface-muted hover:text-admin-text"
-                title="Notifications"
+                title="Notifications" aria-label="Notifications"
               >
                 {icons.bell}
               </Link>
@@ -382,7 +379,7 @@ function AdminChrome({ children }: { children: ReactNode }) {
           ))}
         </nav>
 
-        <main className="min-w-0 flex-1 overflow-x-hidden px-4 py-6 lg:px-8">
+        <main className="min-w-0 flex-1 px-4 py-6 lg:px-6">
           {children}
         </main>
       </div>

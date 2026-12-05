@@ -5,7 +5,7 @@ export default function AddressesPage() {
   return (
     <div className="max-w-4xl mx-auto px-4 py-6 space-y-6">
       <div className="flex items-center gap-2 mb-2">
-        <Link href="/marketplace/profile" className="text-sm text-orange-500 hover:underline">
+        <Link href="/marketplace/profile" className="text-sm text-blue-500 hover:underline">
           &larr; Back to Profile
         </Link>
       </div>
@@ -24,7 +24,7 @@ export default function AddressesPage() {
         action={
           <Link
             href="/marketplace/profile"
-            className="px-4 py-2 bg-orange-500 text-white text-sm font-medium rounded-lg hover:bg-orange-600 transition-colors"
+            className="px-4 py-2 bg-blue-500 text-white text-sm font-medium rounded-lg hover:bg-blue-600 transition-colors"
           >
             Back to Profile
           </Link>

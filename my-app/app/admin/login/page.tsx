@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { ShieldIcon } from "@/components/marketplace/MarketplaceUI";
 import { useRouter, useSearchParams } from "next/navigation";
 import { AdminApiError, loginAdmin } from "@/lib/admin/api";
 import { setAdminSessionToken } from "@/lib/admin/session";
@@ -47,43 +48,67 @@ export default function AdminLoginPage() {
   };
 
   return (
-    <main className="min-h-screen flex items-center justify-center bg-[#f7f7f7] p-6">
-      <div className="w-full max-w-sm rounded-2xl border border-black/10 bg-white p-6 shadow-sm">
+    <main className="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-50 to-indigo-100 p-4 text-gray-950">
+      <div className="w-full max-w-md rounded-xl border border-black/10 bg-white p-6 shadow-sm">
         <div className="mb-6 text-center">
-          <h1 className="mt-2 text-3xl font-black tracking-tight text-black">Admin Login</h1>
+          <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-[#030213]/10">
+            <ShieldIcon className="h-8 w-8 text-[#030213]" />
+          </div>
+          <h1 className="text-2xl font-semibold text-gray-950">Admin Login</h1>
+          <p className="mt-1 text-sm text-gray-500">
+            Sign in to access the admin dashboard
+          </p>
         </div>
 
         <form className="space-y-4" onSubmit={handleSubmit}>
           <div>
-            <label className="mb-1 block text-xs font-medium text-black/60">Email address</label>
+            <label
+              htmlFor="admin-email"
+              className="mb-2 block text-sm font-medium text-gray-950"
+            >
+              Email
+            </label>
             <input
+              id="admin-email"
+              autoComplete="email"
               type="email"
               required
               value={email}
               onChange={(event) => setEmail(event.target.value)}
               placeholder="you@example.com"
-              className="w-full rounded-xl border border-black/15 px-4 py-3 text-sm outline-none focus:border-black/40 text-black"
+              className="h-9 w-full rounded-md border border-gray-200 bg-[#f3f3f5] px-3 py-1 text-sm text-gray-950"
             />
           </div>
 
           <div>
-            <label className="mb-1 block text-xs font-medium text-black/60">Password</label>
+            <label
+              htmlFor="admin-password"
+              className="mb-2 block text-sm font-medium text-gray-950"
+            >
+              Password
+            </label>
             <input
+              id="admin-password"
+              autoComplete="current-password"
               type="password"
               required
               value={password}
               onChange={(event) => setPassword(event.target.value)}
               placeholder="Enter your password"
-              className="w-full rounded-xl border border-black/15 px-4 py-3 text-sm outline-none focus:border-black/40 text-black"
+              className="h-9 w-full rounded-md border border-gray-200 bg-[#f3f3f5] px-3 py-1 text-sm text-gray-950"
             />
           </div>
 
-          {error && <p className="text-sm text-red-500">{error}</p>}
+          {error && (
+            <p role="alert" className="text-sm text-red-600">
+              {error}
+            </p>
+          )}
 
           <button
             type="submit"
             disabled={isSubmitting}
-            className="w-full rounded-xl bg-black py-3 text-sm font-semibold text-white transition hover:bg-black/80 disabled:cursor-not-allowed disabled:bg-black/50"
+            className="h-9 w-full rounded-md bg-[#030213] py-2 text-sm font-semibold text-white transition hover:bg-black/80 disabled:cursor-not-allowed disabled:bg-black/50"
           >
             {isSubmitting ? "Signing in..." : "Sign in"}
           </button>

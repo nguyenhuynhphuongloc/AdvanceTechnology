@@ -24,7 +24,7 @@ export default function AdminPageHeader({
             {subtitle}
           </p>
         )}
-        <h1 className="text-2xl font-bold text-admin-text">{title}</h1>
+        <h1 className="text-3xl font-bold text-admin-text">{title}</h1>
         {description && (
           <p className="mt-1.5 text-sm text-admin-muted">{description}</p>
         )}

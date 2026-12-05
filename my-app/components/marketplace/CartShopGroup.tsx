@@ -48,14 +48,14 @@ export function CartShopGroup({
     <div className="bg-white border border-gray-200 rounded-xl overflow-hidden">
       {/* Shop header */}
       <div className="bg-gray-50 px-4 py-3 border-b border-gray-100 flex items-center gap-2">
-        <div className="w-5 h-5 bg-orange-500 rounded flex items-center justify-center">
+        <div className="w-5 h-5 bg-blue-500 rounded flex items-center justify-center">
           <svg className="w-3 h-3 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2}
               d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
           </svg>
         </div>
         {shopName ? (
-          <Link href={`/marketplace/shops/${shopId}`} className="text-sm font-semibold text-gray-800 hover:text-orange-500 transition-colors">
+          <Link href={`/marketplace/shops/${shopId}`} className="text-sm font-semibold text-gray-800 hover:text-blue-500 transition-colors">
             {shopName}
           </Link>
         ) : (
@@ -110,7 +110,7 @@ export function CartShopGroup({
               </div>
 
               <div className="text-right mt-1">
-                <span className="text-sm font-semibold text-orange-600">
+                <span className="text-sm font-semibold text-blue-600">
                   {(item.unitPriceSnapshot * item.quantity).toLocaleString('vi-VN')} VND
                 </span>
               </div>
@@ -120,7 +120,7 @@ export function CartShopGroup({
       </div>
 
       {/* Shop subtotal */}
-      <div className="px-4 py-3 bg-orange-50 border-t border-gray-100 flex justify-between items-center">
+      <div className="px-4 py-3 bg-blue-50 border-t border-gray-100 flex justify-between items-center">
         <span className="text-sm text-gray-600">Shop Subtotal</span>
         <PriceText value={shopSubtotal} />
       </div>

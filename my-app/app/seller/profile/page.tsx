@@ -20,13 +20,13 @@ export default function SellerProfilePage() {
             {/* Avatar + basic info */}
             <div className="bg-white border border-gray-200 rounded-xl p-6 shadow-sm mb-5">
                 <div className="flex items-center gap-5">
-                    <div className="h-16 w-16 bg-orange-100 rounded-full flex items-center justify-center text-2xl font-black text-orange-600 flex-shrink-0 border-2 border-orange-200">
+                    <div className="h-16 w-16 bg-blue-100 rounded-full flex items-center justify-center text-2xl font-bold text-blue-600 flex-shrink-0 border-2 border-blue-200">
                         {initials}
                     </div>
                     <div>
                         <p className="text-lg font-bold text-gray-900">{user.email.split('@')[0]}</p>
                         <p className="text-sm text-gray-500">{user.email}</p>
-                        <span className="inline-flex items-center mt-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider bg-orange-50 text-orange-700 border border-orange-200">
+                        <span className="inline-flex items-center mt-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider bg-blue-50 text-blue-700 border border-blue-200">
                             {user.role}
                         </span>
                     </div>
