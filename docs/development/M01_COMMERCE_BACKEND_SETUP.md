@@ -2,9 +2,9 @@
 
 ## Trạng thái
 
-M01 đang thực hiện, chưa được xác nhận hoàn tất. Source được điều chỉnh từ starter API Mercur v2.4.1 (commit fd4e5a3), dùng Medusa 2.22.3 và Bun 1.3.11. Release upstream có các sửa bảo mật, yêu cầu migration; xem https://github.com/mercurjs/mercur/releases/tag/v2.4.1. Starter yêu cầu Node >=22.22.0; Docker dùng Node 22.23.4. Không sửa UI hoặc hệ thống cũ.
+Source được điều chỉnh từ starter API Mercur v2.4.1 (commit fd4e5a3), dùng Medusa 2.22.3 và Bun 1.3.11. Release upstream có các sửa bảo mật, yêu cầu migration; xem https://github.com/mercurjs/mercur/releases/tag/v2.4.1. Starter yêu cầu Node >=22.22.0; Docker dùng Node 22.23.4. Không sửa UI hoặc hệ thống cũ. M01 được kiểm thử trên môi trường local như bên dưới; các workflow thương mại hoàn chỉnh vẫn cần kiểm thử ở các phase sau.
 
-Commerce Compose có PostgreSQL `velin_commerce_dev` ở 127.0.0.1:15432, Redis ở 127.0.0.1:16379, backend dự kiến 127.0.0.1:19000; volume `velin-commerce_commerce_pgdata`. Chúng độc lập với legacy và dùng credential cố định chỉ cho local, không dùng production. JWT/cookie secrets trong `.env` được tạo riêng và không commit.
+Commerce Compose có PostgreSQL `velin_commerce_dev` ở 127.0.0.1:15432, Redis ở 127.0.0.1:16379, backend ở 127.0.0.1:19000; volume `velin-commerce_commerce_pgdata`. MongoDB Atlas của `product-service` legacy được giữ riêng. Commerce dùng credential cố định và tắt SSL cho PostgreSQL nội bộ chỉ để chạy local, không dùng production. JWT/cookie secrets trong `.env` được tạo riêng và không commit. Event bus và lock mặc định chạy trong bộ nhớ, chỉ phù hợp local một process.
 
 ## Chuẩn bị / khởi động
 
@@ -42,4 +42,18 @@ Chưa xác nhận seed idempotent: không chạy lặp tùy tiện. Tạo admin 
 
 - PostgreSQL: `select current_database(), current_user` trả `velin_commerce_dev`, `velin_commerce`.
 - Redis: `redis-cli ping` trả `PONG`.
-- Chưa xác nhận kết nối từ backend, migration, backend startup, seed, authentication hay các API. Xem báo cáo thực thi hiện tại trước khi coi M01 hoàn tất.
+- Migration và link sync chính thức thành công; backend kết nối PostgreSQL và Redis, khởi động trên cổng 9000 container.
+- Seed mẫu: 3 seller, 12 product, 244 offer. Có tài khoản mẫu mật khẩu yếu, chỉ sử dụng local.
+- Smoke test ngày 09/12/2026: Store products; admin và member đăng nhập; admin sellers, products với 72 variants, product-attributes, order-groups, commission-rates, payouts; vendor sellers, products, offers, inventory-items; từ chối truy cập thiếu token (401) và seller khác (403). Build backend thành công bằng `bun run build`.
+- MongoDB của product-service legacy trả lời `ping`; không đọc bản ghi hoặc sửa dữ liệu.
+- Chưa kiểm thử thanh toán, payout thật, checkout, refund hoặc mọi workflow; chưa kiểm tra regression toàn bộ frontend legacy.
+
+## Chạy lại smoke test
+
+Tạo hai seller demo và một admin demo trước khi chạy. Đặt `SMOKE_ADMIN_EMAIL`, `SMOKE_ADMIN_PASSWORD`, `SMOKE_SELLER_EMAIL`, `SMOKE_SELLER_PASSWORD`, `SMOKE_OTHER_SELLER_EMAIL`, `SMOKE_OTHER_SELLER_PASSWORD` trong môi trường container bằng `docker compose exec -e ... backend node scripts/smoke.cjs`. Không đưa mật khẩu thật vào lệnh hoặc Git. Script chỉ đọc dữ liệu và đăng nhập; seed không nên chạy lại tùy tiện.
+
+Trong PowerShell, sau khi đặt sáu biến `$env:SMOKE_*` bằng thông tin tài khoản giả lập:
+
+```powershell
+docker compose -f commerce-backend/compose.yaml exec -T -e SMOKE_ADMIN_EMAIL -e SMOKE_ADMIN_PASSWORD -e SMOKE_SELLER_EMAIL -e SMOKE_SELLER_PASSWORD -e SMOKE_OTHER_SELLER_EMAIL -e SMOKE_OTHER_SELLER_PASSWORD backend node scripts/smoke.cjs
+```

@@ -10,8 +10,14 @@ import AdminLoadingState from "@/components/admin/AdminLoadingState";
 import { AdminDataTable } from "@/components/ui/AdminDataTable";
 import { StatusBadge } from "@/components/ui/StatusBadge";
 import { Button, Input } from "@/components/marketplace/MarketplaceUI";
+import { commerceMode } from "@/lib/commerce/config";
+import AdminProductView from "@/components/commerce/AdminProductView";
 
 export default function AdminProductsPage() {
+  return commerceMode ? <AdminProductView /> : <LegacyAdminProductsPage />;
+}
+
+function LegacyAdminProductsPage() {
   const token = useAdminToken();
   const [items, setItems] = useState<AdminProductCard[]>([]);
   const [search, setSearch] = useState("");

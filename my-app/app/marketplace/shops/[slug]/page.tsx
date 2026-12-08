@@ -2,6 +2,8 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
+import { commerceMode } from '@/lib/commerce/config';
+import CommerceShops from '@/components/commerce/CommerceShops';
 import { notFound } from 'next/navigation';
 import { useCallback, useEffect, useState } from 'react';
 import {
@@ -27,6 +29,10 @@ interface PageProps {
 }
 
 export default function ShopDetailPage({ params }: PageProps) {
+  return commerceMode ? <CommerceShops params={params} /> : <LegacyShopDetailPage params={params} />;
+}
+
+function LegacyShopDetailPage({ params }: PageProps) {
   const [slug, setSlug] = useState('');
   const [shop, setShop] = useState<Shop | null>(null);
   const [products, setProducts] = useState<ShopProductItem[]>([]);

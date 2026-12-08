@@ -15,6 +15,8 @@ import {
   cn,
 } from './MarketplaceUI';
 import { clearMarketplaceSession, getMarketplaceToken } from '@/lib/marketplace/auth-api';
+import { commerceMode } from '@/lib/commerce/config';
+import { getSession, logout } from '@/lib/commerce/client';
 
 function getToken(): string | null {
   return getMarketplaceToken();
@@ -28,6 +30,10 @@ export function MarketplaceHeader() {
 
   useEffect(() => {
     async function fetchCartCount() {
+      if (commerceMode) {
+        try { await getSession('customer'); setIsLoggedIn(true); } catch { setIsLoggedIn(false); }
+        return 0;
+      }
       const token = getToken();
       setIsLoggedIn(Boolean(token));
       if (!token) return 0;
@@ -47,8 +53,9 @@ export function MarketplaceHeader() {
     fetchCartCount().then(setCartCount).catch(() => setCartCount(0));
   }, []);
 
-  function handleLogout() {
-    clearMarketplaceSession();
+  async function handleLogout() {
+    if (commerceMode) await logout('customer');
+    else clearMarketplaceSession();
     setIsLoggedIn(false);
     setCartCount(0);
     window.location.href = '/marketplace';

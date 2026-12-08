@@ -4,6 +4,9 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { loginCustomer, saveMarketplaceSession } from '@/lib/marketplace/auth-api';
+import { commerceMode } from '@/lib/commerce/config';
+import { login } from '@/lib/commerce/client';
+import { safeReturnPath } from '@/lib/commerce/redirect';
 import {
   ArrowRightIcon,
   Button,
@@ -19,7 +22,8 @@ import {
 
 function getNextPath() {
   if (typeof window === 'undefined') return '/marketplace';
-  return new URLSearchParams(window.location.search).get('next') || '/marketplace';
+  const next = new URLSearchParams(window.location.search).get('next');
+  return safeReturnPath(next, '/marketplace', '/marketplace/profile');
 }
 
 export default function MarketplaceLoginPage() {
@@ -34,8 +38,11 @@ export default function MarketplaceLoginPage() {
     setLoading(true);
     setError(null);
     try {
-      const result = await loginCustomer(email.trim(), password);
-      saveMarketplaceSession(result.accessToken, result.user);
+      if (commerceMode) await login('customer', email.trim(), password);
+      else {
+        const result = await loginCustomer(email.trim(), password);
+        saveMarketplaceSession(result.accessToken, result.user);
+      }
       router.replace(getNextPath());
       router.refresh();
     } catch (err) {

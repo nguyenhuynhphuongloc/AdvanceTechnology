@@ -2,6 +2,8 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
+import { commerceMode } from '@/lib/commerce/config';
+import CommerceCheckout from '@/components/commerce/CommerceCheckout';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { checkout, fetchMyCart, type Cart, type CartItem } from '@/lib/marketplace';
@@ -36,6 +38,10 @@ type ShippingInfo = {
 };
 
 export default function CheckoutPage() {
+  return commerceMode ? <CommerceCheckout /> : <LegacyCheckoutPage />;
+}
+
+function LegacyCheckoutPage() {
   const router = useRouter();
   const [cart, setCart] = useState<Cart | null>(null);
   const [loading, setLoading] = useState(true);

@@ -16,6 +16,8 @@ import {
   getAdminSessionToken,
 } from "@/lib/admin/session";
 import type { AdminSessionUser } from "@/lib/admin/types";
+import { commerceMode } from "@/lib/commerce/config";
+import { CommerceError, getSession } from "@/lib/commerce/client";
 
 type AdminSessionContextValue = {
   token: string;
@@ -63,10 +65,11 @@ export default function AdminSessionGate({
     "checking",
   );
   const [session, setSession] = useState<AdminSessionContextValue | null>(null);
+  const [failure, setFailure] = useState("");
 
   useEffect(() => {
     const isLoginPage = pathname === ADMIN_LOGIN_PATH;
-    const token = getAdminSessionToken();
+    const token = commerceMode ? 'commerce-session' : getAdminSessionToken();
     let cancelled = false;
 
     const applyUnauthenticated = () => {
@@ -87,7 +90,7 @@ export default function AdminSessionGate({
       return;
     }
 
-    fetchAdminSession(token)
+    (commerceMode ? getSession('user').then(s => s.user) : fetchAdminSession(token))
       .then((user) => {
         if (cancelled) {
           return;
@@ -105,7 +108,11 @@ export default function AdminSessionGate({
           return;
         }
 
-        clearAdminSessionToken();
+        if (commerceMode && error instanceof CommerceError && error.status !== 401) {
+          setFailure(error.message);
+          return;
+        }
+        if (!commerceMode) clearAdminSessionToken();
         applyUnauthenticated();
 
         if (isLoginPage && !isAdminUnauthorizedError(error)) {
@@ -120,6 +127,8 @@ export default function AdminSessionGate({
 
   const contextValue = useMemo(() => session, [session]);
   const isLoginPage = pathname === ADMIN_LOGIN_PATH;
+
+  if (failure) return <p role="alert" className="p-8">{failure}</p>;
 
   if (isLoginPage) {
     if (status === "checking" || status === "authenticated") {

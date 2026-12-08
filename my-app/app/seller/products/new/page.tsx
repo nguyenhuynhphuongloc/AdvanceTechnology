@@ -4,6 +4,8 @@
 import { useState, useRef, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
+import { commerceMode } from '@/lib/commerce/config';
+import CreateProduct from '@/components/commerce/CreateProduct';
 import { createSellerProduct, uploadSellerProductImage } from '@/lib/seller/product-api';
 import { fetchShopCategories } from '@/lib/seller/category-api';
 import { autoSlugify } from '@/lib/utils/slugify';
@@ -11,6 +13,10 @@ import SellerPageHeader from '@/components/seller/SellerPageHeader';
 import type { ShopCategory } from '@/lib/seller/category-api';
 
 export default function NewProductPage() {
+    return commerceMode ? <CreateProduct /> : <LegacyNewProductPage />;
+}
+
+function LegacyNewProductPage() {
     const router = useRouter();
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState<string | null>(null);

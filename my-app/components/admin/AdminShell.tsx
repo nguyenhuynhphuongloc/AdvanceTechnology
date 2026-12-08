@@ -20,6 +20,9 @@ import {
   ADMIN_PROFILE_PATH,
 } from "@/lib/admin/constants";
 import { clearAdminSessionToken } from "@/lib/admin/session";
+import { commerceMode } from "@/lib/commerce/config";
+import { logout as commerceLogout } from "@/lib/commerce/client";
+import CommerceBoundary from "@/components/commerce/CommerceBoundary";
 
 /* ─── Inline SVG Icons ─────────────────────────────────────────── */
 const icons: Record<string, ReactNode> = {
@@ -154,7 +157,7 @@ const adminNavItems: AdminNavItem[] = [
   { href: ADMIN_ANALYTICS_PATH, label: "Analytics", group: "Overview", icon: "analytics" },
   // Users & Sellers
   { href: ADMIN_USERS_PATH, label: "Users", group: "Users & Sellers", icon: "users" },
-  { href: ADMIN_SELLERS_PATH, label: "Sellers", group: "Users & Sellers", icon: "userCog", unavailable: true },
+  { href: ADMIN_SELLERS_PATH, label: "Sellers", group: "Users & Sellers", icon: "userCog", unavailable: !commerceMode },
   { href: ADMIN_SELLER_PROFILES_PATH, label: "Seller Profiles", group: "Users & Sellers", icon: "store" },
   { href: ADMIN_ADMINS_PATH, label: "Admins", group: "Users & Sellers", icon: "userCog", noApi: true },
   // Stores
@@ -162,6 +165,7 @@ const adminNavItems: AdminNavItem[] = [
   { href: ADMIN_SHOP_APPROVALS_PATH, label: "Shop Approvals", group: "Moderation", icon: "checkCircle" },
   // Moderation
   { href: ADMIN_PRODUCT_APPROVALS_PATH, label: "Product Approvals", group: "Moderation", icon: "packageCheck" },
+  ...(commerceMode ? [{ href: '/admin/reviews', label: 'Reviews', group: 'Moderation', icon: 'checkCircle' }, { href: '/admin/promotions', label: 'Promotions', group: 'Catalog', icon: 'tag' }] : []),
   { href: "/admin/reports", label: "Reports", group: "Moderation", icon: "fileText", noApi: true },
   { href: "/admin/products", label: "Products", group: "Catalog", icon: "package" },
   { href: "/admin/categories", label: "Categories", group: "Catalog", icon: "tag" },
@@ -201,9 +205,9 @@ function AdminLogoutButton() {
   const { token } = useAdminSession();
 
   async function handleLogout() {
-    try { await logoutAdmin(token); } catch { /* ignore */ }
+    try { if (commerceMode) await commerceLogout('user'); else await logoutAdmin(token); } catch { /* ignore */ }
     finally {
-      clearAdminSessionToken();
+      if (!commerceMode) clearAdminSessionToken();
       router.replace(ADMIN_LOGIN_PATH);
       router.refresh();
     }
@@ -392,7 +396,7 @@ export default function AdminShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   return (
     <AdminSessionGate>
-      {pathname === ADMIN_LOGIN_PATH ? children : <AdminChrome>{children}</AdminChrome>}
+      {pathname === ADMIN_LOGIN_PATH ? children : <AdminChrome><CommerceBoundary allowed={['/admin/profile', '/admin/sellers', '/admin/commissions', '/admin/products', '/admin/product-approvals', '/admin/orders', '/admin/reviews', '/admin/promotions']}>{children}</CommerceBoundary></AdminChrome>}
     </AdminSessionGate>
   );
 }

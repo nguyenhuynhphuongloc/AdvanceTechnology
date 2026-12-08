@@ -7,6 +7,8 @@ import { fetchSellerProductDetail, updateSellerProduct, uploadSellerProductImage
 import SellerPageHeader from '@/components/seller/SellerPageHeader';
 import SellerStatusBadge from '@/components/seller/SellerStatusBadge';
 import SellerLoadingState from '@/components/seller/SellerLoadingState';
+import { commerceMode } from '@/lib/commerce/config';
+import EditProduct from '@/components/commerce/EditProduct';
 
 const CATEGORIES = [
     { id: '', label: 'Select Category' },
@@ -24,6 +26,10 @@ const CATEGORIES = [
 ];
 
 export default function EditProductPage({ params }: { params: Promise<{ id: string }> }) {
+    return commerceMode ? <EditProduct params={params} /> : <LegacyEditProductPage params={params} />;
+}
+
+function LegacyEditProductPage({ params }: { params: Promise<{ id: string }> }) {
     const { id } = use(params);
     const router = useRouter();
     const [product, setProduct] = useState<SellerProduct | null>(null);

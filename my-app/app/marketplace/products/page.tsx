@@ -2,6 +2,8 @@
 
 import { Suspense, useCallback, useEffect, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
+import { commerceMode } from '@/lib/commerce/config';
+import CommerceCatalog from '@/components/commerce/CommerceCatalog';
 import {
   fetchCategories,
   fetchProducts,
@@ -189,6 +191,7 @@ function ProductsContent() {
 }
 
 export default function ProductsPage() {
+  if (commerceMode) return <CommerceCatalog />;
   return (
     <Suspense fallback={<div className="container mx-auto px-4 py-8">Loading...</div>}>
       <ProductsContent />

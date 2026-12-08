@@ -29,7 +29,12 @@ services:
     env_file: .env
     environment:
       DATABASE_URL: postgres://velin_commerce:velin_local_only@postgres:5432/velin_commerce_dev?ssl_mode=disable
+      DATABASE_SSL: "false"
       REDIS_URL: redis://redis:6379
+      COMMERCE_MEDIA_DIR: /app/static
+      COMMERCE_MEDIA_URL: ${COMMERCE_MEDIA_URL:-http://localhost:19000/static}
+    volumes:
+      - commerce_media:/app/static
     ports:
       - "127.0.0.1:19000:9000"
     depends_on:
@@ -39,3 +44,4 @@ services:
         condition: service_healthy
 volumes:
   commerce_pgdata:
+  commerce_media:

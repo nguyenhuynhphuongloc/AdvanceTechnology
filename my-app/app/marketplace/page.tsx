@@ -1,5 +1,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
+import { commerceMode } from '@/lib/commerce/config';
+import CommerceCatalog from '@/components/commerce/CommerceCatalog';
 import {
   fetchCategories,
   fetchProducts,
@@ -90,6 +92,7 @@ function ShopCardExact({ shop }: { shop: Shop }) {
 }
 
 export default async function MarketplaceHomePage() {
+  if (commerceMode) return <div><section className="bg-gradient-to-br from-blue-50 to-indigo-50 py-16"><div className="container mx-auto px-4"><h1 className="text-4xl font-bold md:text-5xl">Discover Amazing Products</h1><p className="mt-4 text-lg text-gray-600">Shop products from our marketplace sellers.</p></div></section><CommerceCatalog /></div>;
   const { featuredProducts, featuredShops, categories } = await loadMarketplaceHomeData();
 
   return (

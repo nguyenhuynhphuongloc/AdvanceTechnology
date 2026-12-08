@@ -5,6 +5,9 @@ import { ShieldIcon } from "@/components/marketplace/MarketplaceUI";
 import { useRouter, useSearchParams } from "next/navigation";
 import { AdminApiError, loginAdmin } from "@/lib/admin/api";
 import { setAdminSessionToken } from "@/lib/admin/session";
+import { commerceMode } from "@/lib/commerce/config";
+import { login, CommerceError } from "@/lib/commerce/client";
+import { safeReturnPath } from "@/lib/commerce/redirect";
 
 export default function AdminLoginPage() {
   const router = useRouter();
@@ -26,18 +29,17 @@ export default function AdminLoginPage() {
     setIsSubmitting(true);
 
     try {
-      const response = await loginAdmin(email.trim(), password);
-      setAdminSessionToken(response.accessToken);
+      if (commerceMode) await login('user', email.trim(), password);
+      else {
+        const response = await loginAdmin(email.trim(), password);
+        setAdminSessionToken(response.accessToken);
+      }
 
       const redirectTarget = searchParams.get("redirect");
-      router.replace(
-        redirectTarget && redirectTarget.startsWith("/admin")
-          ? redirectTarget
-          : "/admin",
-      );
+      router.replace(safeReturnPath(redirectTarget, '/admin', '/admin'));
       router.refresh();
     } catch (error) {
-      if (error instanceof AdminApiError) {
+      if (error instanceof AdminApiError || error instanceof CommerceError) {
         setError(error.message);
       } else {
         setError("Could not sign in right now. Please try again.");

@@ -9,8 +9,14 @@ import { autoSlugify } from '@/lib/utils/slugify';
 import SellerPageHeader from '@/components/seller/SellerPageHeader';
 import SellerStatusBadge from '@/components/seller/SellerStatusBadge';
 import SellerLoadingState from '@/components/seller/SellerLoadingState';
+import { commerceMode } from '@/lib/commerce/config';
+import CommerceSellerShop from '@/components/commerce/CommerceSellerShop';
 
 export default function SellerShopPage() {
+    return commerceMode ? <CommerceSellerShop /> : <LegacySellerShopPage />;
+}
+
+function LegacySellerShopPage() {
     const { user } = useSellerAuth();
     const [shop, setShop] = useState<Shop | null>(null);
     const [loading, setLoading] = useState(true);

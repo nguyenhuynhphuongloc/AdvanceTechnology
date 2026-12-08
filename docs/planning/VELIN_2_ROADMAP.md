@@ -15,4 +15,8 @@
 | M09 Velin extensions / AI | Module, workflow, hook, subscriber; giữ UI; localization và AI nếu cần | M02–M08 | Tính năng riêng có owner, test contract, hiệu năng và quyền |
 | M10 Security / retirement / deployment | Framework + providers; giữ UI; adapter/cutover | M02–M09 | E2E, security, backup/restore, rollback, đối soát; chỉ retire legacy sau parity và regression |
 
-M01 hiện chưa được coi là hoàn tất cho đến khi toàn bộ acceptance trong yêu cầu được chứng minh. Roadmap này thay thế định hướng V01–V15 về mặt chiến lược; các tài liệu lịch sử vẫn được giữ lại.
+M01 đã đạt kiểm thử nền tảng local, theo kết quả trong `docs/development/M01_COMMERCE_BACKEND_SETUP.md`. Kiểm thử toàn bộ workflow, security và production là công việc các phase sau. Roadmap này thay thế định hướng V01–V15 về mặt chiến lược; các tài liệu lịch sử vẫn được giữ lại.
+
+M02 đã triển khai integration layer và ba luồng xác thực local. Trạng thái kiểm thử, giới hạn token stateless và các tình huống membership còn cần xác minh nằm tại `docs/development/M02_API_AUTH_INTEGRATION.md`.
+
+M03–M09 đang PARTIAL. Xem checkpoint `docs/development/M03_M09_PROGRESS.md`; checkout chỉ cho provider giả lập local, chưa đủ điều kiện M10 hoặc production.

@@ -16,6 +16,10 @@ flowchart LR
 
 Mỗi aggregate commerce có một owner duy nhất. Trước cutover, legacy tiếp tục là owner của dữ liệu hiện tại; Commerce DB mới chỉ chứa dữ liệu thử nghiệm. Không dual-write. Thay đổi route theo từng miền sau kiểm thử; không nối migration vào database cũ. Thanh toán/vận chuyển thật cần provider và kiểm thử riêng.
 
+`product-service` legacy sử dụng MongoDB Atlas và tiếp tục sở hữu dữ liệu product legacy trong giai đoạn chuyển tiếp. MongoDB này độc lập với PostgreSQL của Mercur, không được migration hay seed của commerce kết nối tới. Ngày 09/12/2026, ping chỉ đọc từ product-service thành công; chưa đối chiếu hay di chuyển bản ghi.
+
+Đích M10 là một PostgreSQL cloud cho commerce, ưu tiên Neon; PostgreSQL local chỉ dành cho phát triển. `DATABASE_SSL=false` chỉ đặt trong Compose local. Khi chuyển cloud phải xác minh TLS, pooling và kết nối migration trực tiếp theo provider; chưa thực hiện migration hay hợp nhất dữ liệu.
+
 ## Mô hình khái niệm
 
 | Entity / aggregate | Trách nhiệm | Owner | Quan hệ chính |

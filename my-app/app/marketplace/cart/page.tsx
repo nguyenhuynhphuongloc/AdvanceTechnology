@@ -2,6 +2,8 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
+import { commerceMode } from '@/lib/commerce/config';
+import CommerceCart from '@/components/commerce/CommerceCart';
 import { useRouter } from 'next/navigation';
 import { useCallback, useEffect, useState } from 'react';
 import {
@@ -32,6 +34,10 @@ function getToken(): string | null {
 }
 
 export default function CartPage() {
+  return commerceMode ? <CommerceCart /> : <LegacyCartPage />;
+}
+
+function LegacyCartPage() {
   const router = useRouter();
   const [cart, setCart] = useState<Cart | null>(null);
   const [loading, setLoading] = useState(true);

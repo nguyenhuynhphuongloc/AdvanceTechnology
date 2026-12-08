@@ -1,7 +1,10 @@
 import Link from 'next/link';
 import { MarketplaceEmptyState } from '@/components/marketplace';
+import { commerceMode } from '@/lib/commerce/config';
+import CustomerAddresses from '@/components/commerce/CustomerAddresses';
 
 export default function AddressesPage() {
+  if (commerceMode) return <CustomerAddresses />;
   return (
     <div className="max-w-4xl mx-auto px-4 py-6 space-y-6">
       <div className="flex items-center gap-2 mb-2">

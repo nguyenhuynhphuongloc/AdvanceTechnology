@@ -16,8 +16,14 @@ import AdminActionBar from "@/components/admin/AdminActionBar";
 import AdminConfirmDialog from "@/components/admin/AdminConfirmDialog";
 import AdminModal from "@/components/admin/AdminModal";
 import type { AdminModerationProduct } from "@/lib/admin/types";
+import { commerceMode } from "@/lib/commerce/config";
+import AdminProductView from "@/components/commerce/AdminProductView";
 
 export default function ProductApprovalsPage() {
+  return commerceMode ? <AdminProductView changes /> : <LegacyProductApprovalsPage />;
+}
+
+function LegacyProductApprovalsPage() {
   const token = useAdminToken();
   const [products, setProducts] = useState<AdminModerationProduct[]>([]);
   const [loading, setLoading] = useState(true);

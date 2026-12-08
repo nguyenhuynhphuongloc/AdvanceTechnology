@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { commerceMode } from "@/lib/commerce/config";
+import { AdminOrderGroups } from "@/components/commerce/OrderView";
 import { cookies } from "next/headers";
 import { fetchAdminOrders } from "@/lib/admin/api";
 import type { AdminOrderRecord } from "@/lib/admin/types";
@@ -25,6 +27,7 @@ function orderTone(status: string) {
 }
 
 export default async function AdminOrdersPage({ searchParams }: { searchParams: SearchParams }) {
+  if (commerceMode) return <AdminOrderGroups />;
   const cookieStore = await cookies();
   const token = cookieStore.get(ADMIN_SESSION_COOKIE)?.value || "";
   const params = await searchParams;

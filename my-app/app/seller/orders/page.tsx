@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
+import { commerceMode } from '@/lib/commerce/config';
+import { SellerOrders } from '@/components/commerce/OrderView';
 import {
     fetchSellerOrders,
     confirmShopOrder,
@@ -28,6 +30,10 @@ const TAB_LABELS: Record<TabType, string> = {
 };
 
 export default function SellerOrdersPage() {
+    return commerceMode ? <SellerOrders /> : <LegacySellerOrdersPage />;
+}
+
+function LegacySellerOrdersPage() {
     const { user } = useSellerAuth();
     const [shopOrders, setShopOrders] = useState<ShopOrderResponse[]>([]);
     const [loading, setLoading] = useState(true);

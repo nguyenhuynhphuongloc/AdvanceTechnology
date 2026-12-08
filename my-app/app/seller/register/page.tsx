@@ -5,6 +5,8 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { useSellerAuth } from "@/lib/seller/auth-context";
 import { createMyShop } from "@/lib/seller/shop-api";
+import { commerceMode } from "@/lib/commerce/config";
+import { onboardSeller } from "@/lib/commerce/client";
 
 export default function SellerRegisterPage() {
   const { register, isLoggedIn, isLoading } = useSellerAuth();
@@ -94,6 +96,11 @@ export default function SellerRegisterPage() {
     }
 
     try {
+      if (commerceMode) {
+        await onboardSeller({ email: email.trim(), password, name: fullName.trim(), shopName: shopName.trim(), shopSlug: shopSlug.trim(), description, phone, address, businessName });
+        window.location.assign('/seller/profile');
+        return;
+      }
       // 1. Register seller account
       await register(email, password, fullName);
 

@@ -1,0 +1,18 @@
+2026-12-08 19:24:17.876: [INFO] CurrentProfilePath: D:\School_Proj\AdvanceTechnology\my-app\.tmp-detail-edge\Default
+2026-12-08 19:24:17.876: [INFO] Profiles total count: 1
+2026-12-08 19:24:17.876: [INFO] Profile: name=Profile 1 path=D:\School_Proj\AdvanceTechnology\my-app\.tmp-detail-edge\Default lastActive=2026-12-08T19:24:17.860Z
+2026-12-08 19:24:17.876: [INFO] LastUsedProfileDir: D:\School_Proj\AdvanceTechnology\my-app\.tmp-detail-edge\Default
+2026-12-08 19:24:17.876: [INFO] MostRecentlyActiveProfile: name=Profile 1 path=D:\School_Proj\AdvanceTechnology\my-app\.tmp-detail-edge\Default lastActive=2026-12-08T19:24:17.860Z
+2026-12-08 19:24:17.876: [INFO] OnDoneLoading sync enabled: 0
+2026-12-08 19:24:17.876: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-12-08 19:24:17.876: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-12-08 19:24:17.876: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-08 19:24:17.923: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 0
+2026-12-08 19:24:18.030: [INFO] VisibilityChanged: 0
+2026-12-08 19:24:19.253: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 0
+2026-12-08 19:24:19.255: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 3
+2026-12-08 19:24:19.256: [INFO] Primary account changed.
+2026-12-08 19:24:19.256: [INFO] OnPrimaryAccountChanged PrimaryAccountChangeEvent::Type::kSet
+2026-12-08 19:24:19.264: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 3
+2026-12-08 19:24:19.270: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 3
+2026-12-08 19:24:22.182: [INFO] BookmarksSnapshot Shutdown total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1

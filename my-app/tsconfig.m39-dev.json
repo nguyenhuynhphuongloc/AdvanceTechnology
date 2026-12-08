@@ -1,0 +1,17 @@
+{
+  "extends": "./tsconfig.json",
+  "include": [
+    "**/*.mts",
+    "**/*.ts",
+    "**/*.tsx",
+    ".next-m032-build/types/**/*.ts",
+    ".next-m39-dev/types/**/*.ts",
+    "next-env.d.ts",
+    ".next-m032-final/types/**/*.ts"
+  ],
+  "exclude": [
+    "node_modules",
+    ".next",
+    ".next-m39-build"
+  ]
+}

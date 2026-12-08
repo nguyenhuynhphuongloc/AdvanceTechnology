@@ -2,8 +2,11 @@
 
 import AdminPageHeader from "@/components/admin/AdminPageHeader";
 import AdminEmptyState from "@/components/admin/AdminEmptyState";
+import { commerceMode } from "@/lib/commerce/config";
+import AdminCommerceView from "@/components/commerce/AdminCommerceView";
 
 export default function CommissionsPage() {
+  if (commerceMode) return <AdminCommerceView kind="commissions" />;
   return (
     <div>
       <AdminPageHeader

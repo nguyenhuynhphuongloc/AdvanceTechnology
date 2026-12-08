@@ -4,6 +4,8 @@ import Link from 'next/link';
 import { useEffect, useMemo, useState } from 'react';
 import { fetchMyOrders, type OrderSummary } from '@/lib/marketplace';
 import { getMarketplaceToken, getMarketplaceUser } from '@/lib/marketplace/auth-api';
+import { commerceMode } from '@/lib/commerce/config';
+import CommerceProfile from '@/components/marketplace/CommerceProfile';
 import {
   Badge,
   Button,
@@ -56,6 +58,10 @@ function parseUserFromToken(): SessionUser {
 }
 
 export default function ProfilePage() {
+  return commerceMode ? <CommerceProfile /> : <LegacyProfilePage />;
+}
+
+function LegacyProfilePage() {
   const [orders, setOrders] = useState<OrderSummary[]>([]);
   const [user, setUser] = useState<SessionUser>({ name: 'Marketplace User', email: 'Loading...', phone: 'Not provided' });
   const [isLoggedIn, setIsLoggedIn] = useState(false);

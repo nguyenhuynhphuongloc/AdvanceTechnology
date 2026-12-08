@@ -2,6 +2,8 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import { fetchShops, type Shop } from '@/lib/marketplace';
+import { commerceMode } from '@/lib/commerce/config';
+import CommerceShops from '@/components/commerce/CommerceShops';
 import {
   Button,
   Card,
@@ -11,6 +13,10 @@ import {
 } from '@/components/marketplace/MarketplaceUI';
 
 export default function ShopsPage() {
+  return commerceMode ? <CommerceShops /> : <LegacyShopsPage />;
+}
+
+function LegacyShopsPage() {
   const [shops, setShops] = useState<Shop[]>([]);
   const [searchQuery, setSearchQuery] = useState('');
   const [loading, setLoading] = useState(true);

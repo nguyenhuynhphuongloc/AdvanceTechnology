@@ -2,6 +2,8 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
+import { commerceMode } from '@/lib/commerce/config';
+import { CustomerOrders } from '@/components/commerce/OrderView';
 import { useCallback, useEffect, useState } from 'react';
 import {
   fetchMyOrders,
@@ -39,6 +41,10 @@ const statusColors: Record<string, string> = {
 };
 
 export default function OrdersPage() {
+  return commerceMode ? <CustomerOrders /> : <LegacyOrdersPage />;
+}
+
+function LegacyOrdersPage() {
   const [orders, setOrders] = useState<OrderSummary[]>([]);
   const [details, setDetails] = useState<Record<string, Order>>({});
   const [loading, setLoading] = useState(true);

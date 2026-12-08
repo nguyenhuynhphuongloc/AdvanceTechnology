@@ -9,6 +9,8 @@ import SellerStatusBadge from '@/components/seller/SellerStatusBadge';
 import SellerEmptyState from '@/components/seller/SellerEmptyState';
 import SellerLoadingState from '@/components/seller/SellerLoadingState';
 import SellerActionBar from '@/components/seller/SellerActionBar';
+import { commerceMode } from '@/lib/commerce/config';
+import SellerCommerceView from '@/components/commerce/SellerCommerceView';
 
 const STATUS_OPTIONS = [
     { value: '', label: 'All Status' },
@@ -20,6 +22,10 @@ const STATUS_OPTIONS = [
 ];
 
 export default function SellerProductsPage() {
+    return commerceMode ? <SellerCommerceView kind="products" /> : <LegacySellerProductsPage />;
+}
+
+function LegacySellerProductsPage() {
     const [products, setProducts] = useState<SellerProduct[]>([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);

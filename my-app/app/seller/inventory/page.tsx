@@ -5,12 +5,18 @@ import { fetchSellerInventory, updateInventoryStock, type InventoryItem } from '
 import SellerPageHeader from '@/components/seller/SellerPageHeader';
 import SellerStatCard from '@/components/seller/SellerStatCard';
 import SellerStatusBadge from '@/components/seller/SellerStatusBadge';
+import { commerceMode } from '@/lib/commerce/config';
+import SellerCommerceView from '@/components/commerce/SellerCommerceView';
 import SellerEmptyState from '@/components/seller/SellerEmptyState';
 import SellerLoadingState from '@/components/seller/SellerLoadingState';
 import SellerActionBar from '@/components/seller/SellerActionBar';
 import SellerModal from '@/components/seller/SellerModal';
 
 export default function SellerInventoryPage() {
+    return commerceMode ? <SellerCommerceView kind="inventory" /> : <LegacySellerInventoryPage />;
+}
+
+function LegacySellerInventoryPage() {
     const [items, setItems] = useState<InventoryItem[]>([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
