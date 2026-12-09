@@ -1,11 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { commerceMode } from '@/lib/commerce/config';
 import { sessionToken, upstream, UpstreamError } from '@/lib/commerce/server';
 import { readSession } from '@/lib/commerce/session-server';
 
 export async function GET(request: NextRequest, context: { params: Promise<{ resource: string }> }) {
   try {
-    if (!commerceMode) throw new UpstreamError('Not found', 404);
     const { resource } = await context.params;
     const paging = () => {
       const raw = request.nextUrl.searchParams.get('offset');

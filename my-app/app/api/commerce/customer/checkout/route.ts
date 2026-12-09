@@ -1,5 +1,4 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { commerceMode } from '@/lib/commerce/config';
 import { sameOrigin, sessionToken, upstream, UpstreamError } from '@/lib/commerce/server';
 
 type Cart = { id: string; completed_at?: string | null; shipping_address?: unknown; items?: unknown[]; shipping_methods?: { shipping_option_id: string }[]; total?: number; currency_code?: string };
@@ -16,7 +15,6 @@ async function cartFor(id: string, token: string) { return (await upstream<{ car
 async function shippingFor(id: string, token: string) { return (await upstream<{ shipping_options: Shipping }>(`/store/shipping-options?cart_id=${encodeURIComponent(id)}`, { token, store: true })).shipping_options; }
 export async function GET(request: NextRequest) {
   try {
-    if (!commerceMode) throw new UpstreamError('Not found', 404);
     const token = await sessionToken('customer'), id = cartId(request);
     const [cart, addressData] = await Promise.all([cartFor(id, token), upstream<{ addresses: Address[] }>('/store/customers/me/addresses', { token, store: true })]);
     const shipping = cart.shipping_address && !cart.completed_at ? await shippingFor(id, token) : {};
@@ -25,7 +23,6 @@ export async function GET(request: NextRequest) {
 }
 export async function POST(request: NextRequest) {
   try {
-    if (!commerceMode) throw new UpstreamError('Not found', 404);
     if (!sameOrigin(request)) throw new UpstreamError('Invalid origin', 403);
     const token = await sessionToken('customer'), id = cartId(request), body = await request.json();
     if (body.action === 'address') {

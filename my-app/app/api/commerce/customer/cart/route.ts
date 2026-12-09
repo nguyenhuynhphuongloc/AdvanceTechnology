@@ -1,5 +1,4 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { commerceMode } from '@/lib/commerce/config';
 import { sameOrigin, sessionToken, upstream, UpstreamError } from '@/lib/commerce/server';
 
 const cartCookie = 'velin_commerce_cart';
@@ -12,7 +11,6 @@ function cartId(request: NextRequest) {
 }
 export async function GET(request: NextRequest) {
   try {
-    if (!commerceMode) throw new UpstreamError('Not found', 404);
     const token = await sessionToken('customer');
     if (!request.cookies.get(cartCookie)?.value) return NextResponse.json({ cart: null });
     const result = await upstream<{ cart: { items: { metadata?: { offer_id?: string } }[] } }>(`/store/carts/${cartId(request)}?fields=%2Bitems.total`, { token, store: true });
@@ -29,7 +27,6 @@ export async function GET(request: NextRequest) {
 }
 export async function POST(request: NextRequest) {
   try {
-    if (!commerceMode) throw new UpstreamError('Not found', 404);
     if (!sameOrigin(request)) throw new UpstreamError('Invalid origin', 403);
     const token = await sessionToken('customer');
     const body = await request.json();

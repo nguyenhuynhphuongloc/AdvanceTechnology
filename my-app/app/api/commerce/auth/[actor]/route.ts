@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { commerceMode, cookieName, type Actor } from '@/lib/commerce/config';
+import { cookieName, type Actor } from '@/lib/commerce/config';
 import { maxAge, sameOrigin, sessionToken, upstream, UpstreamError } from '@/lib/commerce/server';
 import { readSession } from '@/lib/commerce/session-server';
 
@@ -9,7 +9,7 @@ const selectedCookie = 'velin_commerce_seller';
 const cookieOptions = { httpOnly: true, sameSite: 'lax' as const, secure: process.env.NODE_ENV === 'production', path: '/' };
 async function actorFor(context: Context): Promise<Actor> {
   const { actor } = await context.params;
-  if (!commerceMode || !actors.includes(actor)) throw new UpstreamError('Not found', 404);
+  if (!actors.includes(actor)) throw new UpstreamError('Not found', 404);
   return actor as Actor;
 }
 function fail(error: unknown) {

@@ -8,18 +8,7 @@ import {
   useCallback,
   type ReactNode,
 } from 'react';
-import {
-  loginSeller,
-  registerSeller,
-  saveSellerSession,
-  clearSellerSession,
-  getUser,
-  getToken,
-  isSellerLoggedIn,
-  isSellerRole,
-  type SellerUser,
-} from './auth-api';
-import { commerceMode } from '@/lib/commerce/config';
+import type { SellerUser } from './auth-api';
 import { CommerceError, getSession, login as commerceLogin, logout as commerceLogout, selectSeller, type Membership, type Session } from '@/lib/commerce/client';
 
 type SellerAuthContextType = {
@@ -56,50 +45,23 @@ export function SellerAuthProvider({ children }: { children: ReactNode }) {
     setMemberships(session.memberships || []); setSelectedSeller(session.selectedSeller || null);
   }, []);
 
-  // Rehydrate from localStorage on mount
   useEffect(() => {
-    if (commerceMode) {
-      getSession('member').then(applyCommerceSession).catch(error => { if (!(error instanceof CommerceError) || error.status !== 401) setAuthError(error.message || 'Không thể kiểm tra phiên seller'); }).finally(() => setIsLoading(false));
-      return;
-    }
-    if (isSellerLoggedIn()) {
-      const storedUser = getUser();
-      const storedToken = getToken();
-      setUser(storedUser);
-      setToken(storedToken);
-    }
-    setIsLoading(false);
+    getSession('member').then(applyCommerceSession).catch(error => { if (!(error instanceof CommerceError) || error.status !== 401) setAuthError(error.message || 'Không thể kiểm tra phiên seller'); }).finally(() => setIsLoading(false));
   }, [applyCommerceSession]);
 
   const login = useCallback(async (email: string, password: string) => {
-    if (commerceMode) { applyCommerceSession(await commerceLogin('member', email, password)); return; }
-    const result = await loginSeller(email, password);
-    saveSellerSession(result.token, result.user);
-    setToken(result.token);
-    setUser(result.user);
+    applyCommerceSession(await commerceLogin('member', email, password));
   }, [applyCommerceSession]);
 
   const register = useCallback(
-    async (email: string, password: string, fullName?: string) => {
-      if (commerceMode) throw new Error('Seller onboarding đang được tích hợp trong M03.');
-      const result = await registerSeller({
-        email,
-        password,
-        fullName,
-        role: 'seller',
-      });
-      saveSellerSession(result.token, result.user);
-      setToken(result.token);
-      setUser(result.user);
+    async () => {
+      throw new Error('Vui lòng sử dụng form đăng ký cửa hàng.');
     },
     [],
   );
 
   const logout = useCallback(async () => {
-    if (commerceMode) await commerceLogout('member');
-    else {
-    clearSellerSession();
-    }
+    await commerceLogout('member');
     setUser(null);
     setToken(null);
     setMemberships([]); setSelectedSeller(null);
@@ -122,7 +84,7 @@ export function SellerAuthProvider({ children }: { children: ReactNode }) {
         login,
         register,
         logout,
-        isSeller: isSellerRole(user),
+        isSeller: user?.role === 'seller' || user?.role === 'admin',
         memberships, selectedSeller, changeSeller,
         authError,
       }}

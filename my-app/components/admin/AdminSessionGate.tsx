@@ -9,14 +9,8 @@ import {
   type ReactNode,
 } from "react";
 import { usePathname, useRouter } from "next/navigation";
-import { fetchAdminSession, isAdminUnauthorizedError } from "@/lib/admin/api";
 import { ADMIN_LOGIN_PATH } from "@/lib/admin/constants";
-import {
-  clearAdminSessionToken,
-  getAdminSessionToken,
-} from "@/lib/admin/session";
 import type { AdminSessionUser } from "@/lib/admin/types";
-import { commerceMode } from "@/lib/commerce/config";
 import { CommerceError, getSession } from "@/lib/commerce/client";
 
 type AdminSessionContextValue = {
@@ -69,7 +63,7 @@ export default function AdminSessionGate({
 
   useEffect(() => {
     const isLoginPage = pathname === ADMIN_LOGIN_PATH;
-    const token = commerceMode ? 'commerce-session' : getAdminSessionToken();
+    const token = 'commerce-session';
     let cancelled = false;
 
     const applyUnauthenticated = () => {
@@ -85,12 +79,7 @@ export default function AdminSessionGate({
       }
     };
 
-    if (!token) {
-      queueMicrotask(applyUnauthenticated);
-      return;
-    }
-
-    (commerceMode ? getSession('user').then(s => s.user) : fetchAdminSession(token))
+    getSession('user').then(s => s.user)
       .then((user) => {
         if (cancelled) {
           return;
@@ -108,16 +97,11 @@ export default function AdminSessionGate({
           return;
         }
 
-        if (commerceMode && error instanceof CommerceError && error.status !== 401) {
+        if (error instanceof CommerceError && error.status !== 401) {
           setFailure(error.message);
           return;
         }
-        if (!commerceMode) clearAdminSessionToken();
         applyUnauthenticated();
-
-        if (isLoginPage && !isAdminUnauthorizedError(error)) {
-          return;
-        }
       });
 
     return () => {

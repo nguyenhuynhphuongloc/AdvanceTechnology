@@ -5,7 +5,6 @@ import { login } from '@/lib/commerce/client';
 const replace = jest.fn();
 const refresh = jest.fn();
 jest.mock('next/navigation', () => ({ useRouter: () => ({ replace, refresh }) }));
-jest.mock('@/lib/commerce/config', () => ({ commerceMode: true }));
 jest.mock('@/lib/commerce/client', () => ({ login: jest.fn() }));
 
 beforeEach(() => { jest.clearAllMocks(); window.history.replaceState({}, '', '/marketplace/login'); });

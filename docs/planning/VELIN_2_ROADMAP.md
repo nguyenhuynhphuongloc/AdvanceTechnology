@@ -20,3 +20,11 @@ M01 đã đạt kiểm thử nền tảng local, theo kết quả trong `docs/de
 M02 đã triển khai integration layer và ba luồng xác thực local. Trạng thái kiểm thử, giới hạn token stateless và các tình huống membership còn cần xác minh nằm tại `docs/development/M02_API_AUTH_INTEGRATION.md`.
 
 M03–M09 đang PARTIAL. Xem checkpoint `docs/development/M03_M09_PROGRESS.md`; checkout chỉ cho provider giả lập local, chưa đủ điều kiện M10 hoặc production.
+
+## R01–R05: Định hướng hiện tại
+
+- R01: nghỉ dùng runtime legacy — PARTIAL, xem `docs/development/R01_MERCUR_NATIVE_CUTOVER.md`.
+- R02: catalog và quản lý.
+- R03: mua hàng và giao dịch.
+- R04: các mở rộng marketplace.
+- R05: cloud và triển khai.

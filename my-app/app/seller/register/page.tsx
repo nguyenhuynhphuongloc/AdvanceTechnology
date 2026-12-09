@@ -4,12 +4,10 @@ import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { useSellerAuth } from "@/lib/seller/auth-context";
-import { createMyShop } from "@/lib/seller/shop-api";
-import { commerceMode } from "@/lib/commerce/config";
 import { onboardSeller } from "@/lib/commerce/client";
 
 export default function SellerRegisterPage() {
-  const { register, isLoggedIn, isLoading } = useSellerAuth();
+  const { isLoggedIn, isLoading } = useSellerAuth();
   const router = useRouter();
 
   const [step, setStep] = useState(1);
@@ -96,34 +94,8 @@ export default function SellerRegisterPage() {
     }
 
     try {
-      if (commerceMode) {
-        await onboardSeller({ email: email.trim(), password, name: fullName.trim(), shopName: shopName.trim(), shopSlug: shopSlug.trim(), description, phone, address, businessName });
-        window.location.assign('/seller/profile');
-        return;
-      }
-      // 1. Register seller account
-      await register(email, password, fullName);
-
-      // 2. Try to create shop (may fail if store-service is down)
-      try {
-        await createMyShop({
-          name: shopName,
-          slug: shopSlug,
-          description: description || undefined,
-          contactEmail: email,
-          contactPhone: phone || undefined,
-          address: address,
-        });
-        router.push("/seller/dashboard");
-      } catch (shopErr) {
-        // Store-service likely down — still account was created
-        setShopCreationFailed(true);
-        setShopCreationError(
-          shopErr instanceof Error ? shopErr.message : "Shop creation failed",
-        );
-        // Still redirect but user needs to complete shop setup
-        router.push("/seller/shop");
-      }
+      await onboardSeller({ email: email.trim(), password, name: fullName.trim(), shopName: shopName.trim(), shopSlug: shopSlug.trim(), description, phone, address, businessName });
+      window.location.assign('/seller/profile');
     } catch (err) {
       const msg =
         err instanceof Error

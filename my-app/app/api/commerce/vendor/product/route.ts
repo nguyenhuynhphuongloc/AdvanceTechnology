@@ -1,12 +1,10 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { commerceMode } from '@/lib/commerce/config';
 import { sameOrigin, sessionToken, upstream, UpstreamError } from '@/lib/commerce/server';
 import { readSession } from '@/lib/commerce/session-server';
 import { descriptivePlan, variantPlan, type Attribute, type Selection, type DescriptiveSelection } from '@/lib/commerce/product-options';
 
 export async function POST(request: NextRequest) {
   try {
-    if (!commerceMode) throw new UpstreamError('Not found', 404);
     if (!sameOrigin(request)) throw new UpstreamError('Invalid origin', 403);
     const body = await request.json();
     if (typeof body.title !== 'string' || !body.title.trim() || body.title.length > 200 || (body.description !== undefined && (typeof body.description !== 'string' || body.description.length > 2000))) throw new UpstreamError('Thông tin sản phẩm không hợp lệ', 400);

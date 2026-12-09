@@ -14,13 +14,7 @@ import {
   buttonClassName,
   cn,
 } from './MarketplaceUI';
-import { clearMarketplaceSession, getMarketplaceToken } from '@/lib/marketplace/auth-api';
-import { commerceMode } from '@/lib/commerce/config';
 import { getSession, logout } from '@/lib/commerce/client';
-
-function getToken(): string | null {
-  return getMarketplaceToken();
-}
 
 export function MarketplaceHeader() {
   const pathname = usePathname();
@@ -30,32 +24,15 @@ export function MarketplaceHeader() {
 
   useEffect(() => {
     async function fetchCartCount() {
-      if (commerceMode) {
-        try { await getSession('customer'); setIsLoggedIn(true); } catch { setIsLoggedIn(false); }
-        return 0;
-      }
-      const token = getToken();
-      setIsLoggedIn(Boolean(token));
-      if (!token) return 0;
-      const base = window.location.hostname === 'host.docker.internal'
-        ? 'http://host.docker.internal:3000'
-        : process.env.NEXT_PUBLIC_API_BASE_URL ?? 'http://localhost:3000';
-      const res = await fetch(`${base}/api/v1/carts/me`, {
-        headers: { Authorization: `Bearer ${token}` },
-      });
-      if (!res.ok) return 0;
-      const data = await res.json();
-      return Array.isArray(data.items)
-        ? data.items.reduce((sum: number, item: { quantity?: number }) => sum + Number(item.quantity || 0), 0)
-        : 0;
+      try { await getSession('customer'); setIsLoggedIn(true); } catch { setIsLoggedIn(false); }
+      return 0;
     }
 
     fetchCartCount().then(setCartCount).catch(() => setCartCount(0));
   }, []);
 
   async function handleLogout() {
-    if (commerceMode) await logout('customer');
-    else clearMarketplaceSession();
+    await logout('customer');
     setIsLoggedIn(false);
     setCartCount(0);
     window.location.href = '/marketplace';

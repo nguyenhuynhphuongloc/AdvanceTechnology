@@ -5,18 +5,15 @@ import { usePathname, useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { StoreIcon } from '@/components/marketplace/MarketplaceUI';
-import { fetchMyShop } from '@/lib/seller/shop-api';
-import type { Shop } from '@/lib/seller/shop-api';
 import { SellerAuthProvider } from '@/lib/seller/auth-context';
-import { commerceMode } from '@/lib/commerce/config';
 import CommerceBoundary from '@/components/commerce/CommerceBoundary';
 
 function SellerShell({ children }: { children: React.ReactNode }) {
     const { user, token, logout, isLoading, memberships, selectedSeller, changeSeller, authError } = useSellerAuth();
     const router = useRouter();
     const pathname = usePathname();
-    const [shop, setShop] = useState<Shop | null>(null);
-    const [shopLoading, setShopLoading] = useState(true);
+    const shop = memberships.find(member => member.seller_id === selectedSeller)?.seller || null;
+    const shopLoading = isLoading;
     const [sellerError, setSellerError] = useState('');
 
     const isAuthPage = pathname === '/seller/login' || pathname === '/seller/register';
@@ -31,15 +28,6 @@ function SellerShell({ children }: { children: React.ReactNode }) {
         }
     }, [user, token, router, isAuthPage, isLoading, authError]);
 
-    useEffect(() => {
-        if (commerceMode) { setShopLoading(false); return; }
-        if (!user || !token) return;
-        setShopLoading(true);
-        fetchMyShop()
-            .then((s) => { setShop(s); setShopLoading(false); })
-            .catch(() => { setShop(null); setShopLoading(false); });
-    }, [user, token]);
-
     const navItems = [
         { href: '/seller/dashboard', label: 'Dashboard', icon: 'M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6' },
         { href: '/seller/shop', label: 'My Shop', icon: 'M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4' },
@@ -47,7 +35,7 @@ function SellerShell({ children }: { children: React.ReactNode }) {
         { href: '/seller/categories', label: 'Categories', icon: 'M4 6h16M4 10h16M4 14h16M4 18h16' },
         { href: '/seller/inventory', label: 'Inventory', icon: 'M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4' },
         { href: '/seller/orders', label: 'Orders', icon: 'M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01' },
-        ...(commerceMode ? [{ href: '/seller/reviews', label: 'Reviews', icon: 'M5 5h14v14H5z' }, { href: '/seller/promotions', label: 'Promotions', icon: 'M4 7V4h3l12 12-3 3L4 7z' }] : []),
+        ...([{ href: '/seller/reviews', label: 'Reviews', icon: 'M5 5h14v14H5z' }, { href: '/seller/promotions', label: 'Promotions', icon: 'M4 7V4h3l12 12-3 3L4 7z' }]),
         { href: '/seller/profile', label: 'Profile', icon: 'M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z' },
     ];
 
@@ -222,8 +210,8 @@ function SellerShell({ children }: { children: React.ReactNode }) {
                 </nav>
 
                 <main className="flex-1 min-w-0 p-4 lg:p-8">
-                    {commerceMode && <div className="mb-4 rounded border bg-white p-4">{memberships.length === 0 ? 'Tài khoản chưa có seller; onboarding đang được tích hợp.' : <label>Seller: <select value={selectedSeller || ''} onChange={event => { if (event.target.value) { setSellerError(''); void changeSeller(event.target.value).catch(error => setSellerError(error.message)); } }}><option value="">Chọn seller</option>{memberships.map(m => <option key={m.seller_id} value={m.seller_id}>{m.seller.name} ({m.seller.status})</option>)}</select></label>}{sellerError && <p role="alert">{sellerError}</p>}</div>}
-                    <CommerceBoundary allowed={['/seller/profile', '/seller/shop', '/seller/products', '/seller/products/new', '/seller/offers/new', '/seller/inventory', '/seller/orders', '/seller/reviews', '/seller/promotions']}>{(!commerceMode || selectedSeller) && <div key={commerceMode ? selectedSeller : 'legacy'}>{children}</div>}</CommerceBoundary>
+                    {<div className="mb-4 rounded border bg-white p-4">{memberships.length === 0 ? 'Tài khoản chưa có seller; onboarding đang được tích hợp.' : <label>Seller: <select value={selectedSeller || ''} onChange={event => { if (event.target.value) { setSellerError(''); void changeSeller(event.target.value).catch(error => setSellerError(error.message)); } }}><option value="">Chọn seller</option>{memberships.map(m => <option key={m.seller_id} value={m.seller_id}>{m.seller.name} ({m.seller.status})</option>)}</select></label>}{sellerError && <p role="alert">{sellerError}</p>}</div>}
+                    <CommerceBoundary allowed={['/seller/profile', '/seller/shop', '/seller/products', '/seller/products/new', '/seller/offers/new', '/seller/inventory', '/seller/orders', '/seller/reviews', '/seller/promotions']}>{selectedSeller && <div key={selectedSeller}>{children}</div>}</CommerceBoundary>
                 </main>
             </div>
         </div>

@@ -1,16 +1,10 @@
 import type { NextRequest } from "next/server";
 import { NextResponse } from "next/server";
-import {
-  ADMIN_LOGIN_PATH,
-  ADMIN_SESSION_COOKIE,
-} from "@/lib/admin/constants";
-import { isMockFrontendEnabled } from "@/lib/mock-mode";
-import { commerceMode, cookieName } from "@/lib/commerce/config";
+import { cookieName } from "@/lib/commerce/config";
 
 export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
-  if (commerceMode) {
     const actor = pathname.startsWith('/admin') ? 'user' : pathname.startsWith('/seller') ? 'member' : 'customer';
     const protectedPath = pathname.startsWith('/admin') ? pathname !== '/admin/login' : pathname.startsWith('/seller') ? !['/seller/login', '/seller/register'].includes(pathname) : ['/marketplace/profile', '/marketplace/orders', '/marketplace/addresses', '/marketplace/cart', '/marketplace/checkout'].includes(pathname);
     if (protectedPath && !request.cookies.get(cookieName(actor))?.value) {
@@ -30,28 +24,6 @@ export function middleware(request: NextRequest) {
       const pending = actor === 'user' ? '/admin/pending' : actor === 'member' ? '/seller/pending' : '/marketplace/pending';
       return NextResponse.rewrite(new URL(pending, request.url));
     }
-    return NextResponse.next();
-  }
-
-  if (isMockFrontendEnabled()) {
-    return NextResponse.next();
-  }
-
-  if (!pathname.startsWith("/admin")) {
-    return NextResponse.next();
-  }
-
-  if (pathname === ADMIN_LOGIN_PATH) {
-    return NextResponse.next();
-  }
-
-  const token = request.cookies.get(ADMIN_SESSION_COOKIE)?.value;
-  if (!token) {
-    const loginUrl = new URL(ADMIN_LOGIN_PATH, request.url);
-    loginUrl.searchParams.set("redirect", pathname);
-    return NextResponse.redirect(loginUrl);
-  }
-
   return NextResponse.next();
 }
 

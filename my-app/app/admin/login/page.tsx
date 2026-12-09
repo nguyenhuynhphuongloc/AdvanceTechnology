@@ -3,9 +3,6 @@
 import { useState } from "react";
 import { ShieldIcon } from "@/components/marketplace/MarketplaceUI";
 import { useRouter, useSearchParams } from "next/navigation";
-import { AdminApiError, loginAdmin } from "@/lib/admin/api";
-import { setAdminSessionToken } from "@/lib/admin/session";
-import { commerceMode } from "@/lib/commerce/config";
 import { login, CommerceError } from "@/lib/commerce/client";
 import { safeReturnPath } from "@/lib/commerce/redirect";
 
@@ -29,17 +26,13 @@ export default function AdminLoginPage() {
     setIsSubmitting(true);
 
     try {
-      if (commerceMode) await login('user', email.trim(), password);
-      else {
-        const response = await loginAdmin(email.trim(), password);
-        setAdminSessionToken(response.accessToken);
-      }
+      await login('user', email.trim(), password);
 
       const redirectTarget = searchParams.get("redirect");
       router.replace(safeReturnPath(redirectTarget, '/admin', '/admin'));
       router.refresh();
     } catch (error) {
-      if (error instanceof AdminApiError || error instanceof CommerceError) {
+      if (error instanceof CommerceError) {
         setError(error.message);
       } else {
         setError("Could not sign in right now. Please try again.");

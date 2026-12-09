@@ -3,8 +3,6 @@
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
-import { registerCustomer, saveMarketplaceSession } from '@/lib/marketplace/auth-api';
-import { commerceMode } from '@/lib/commerce/config';
 import { registerCustomer as registerCommerceCustomer } from '@/lib/commerce/client';
 import {
   ArrowRightIcon,
@@ -31,16 +29,8 @@ export default function MarketplaceRegisterPage() {
     setLoading(true);
     setError(null);
     try {
-      if (commerceMode) await registerCommerceCustomer(email.trim(), password, name.trim());
-      else {
-      const result = await registerCustomer({
-        name: name.trim(),
-        email: email.trim(),
-        password,
-      });
-      saveMarketplaceSession(result.accessToken, result.user);
-      }
-      router.replace(commerceMode ? '/marketplace/profile' : '/marketplace');
+      await registerCommerceCustomer(email.trim(), password, name.trim());
+      router.replace('/marketplace/profile');
       router.refresh();
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Registration failed');

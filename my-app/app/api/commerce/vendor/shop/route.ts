@@ -1,11 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { commerceMode } from '@/lib/commerce/config';
 import { sameOrigin, sessionToken, upstream, UpstreamError } from '@/lib/commerce/server';
 import { readSession } from '@/lib/commerce/session-server';
 
 export async function POST(request: NextRequest) {
   try {
-    if (!commerceMode) throw new UpstreamError('Not found', 404);
     if (!sameOrigin(request)) throw new UpstreamError('Invalid origin', 403);
     const body = await request.json();
     if (typeof body.name !== 'string' || !body.name.trim() || body.name.length > 200 || typeof body.description !== 'string' || body.description.length > 2000 || typeof body.phone !== 'string' || body.phone.length > 40) throw new UpstreamError('Thông tin cửa hàng không hợp lệ', 400);

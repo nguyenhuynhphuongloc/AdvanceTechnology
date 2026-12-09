@@ -5,3 +5,20 @@
 node_modules/
 dist/
 .next/
+
+# Generated frontend output and local development artifacts
+.next*/
+*.tsbuildinfo
+next-env.d.ts
+.tmp-*
+tsconfig.m39-dev.json
+artifacts/r01-pre-cleanup/
+/data/
+.DS_Store
+*.log
+
+# Local environment files; keep documented examples in Git
+.env
+.env.*
+!.env.example
+!.env.*.example

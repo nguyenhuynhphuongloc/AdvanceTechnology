@@ -1,13 +1,11 @@
 import { randomUUID } from 'node:crypto';
 import sharp from 'sharp';
 import { NextRequest, NextResponse } from 'next/server';
-import { commerceMode } from '@/lib/commerce/config';
 import { sameOrigin, sessionToken, UpstreamError } from '@/lib/commerce/server';
 import { readSession } from '@/lib/commerce/session-server';
 
 export async function POST(request: NextRequest) {
   try {
-    if (!commerceMode) throw new UpstreamError('Not found', 404);
     if (!sameOrigin(request)) throw new UpstreamError('Invalid origin', 403);
     const token = await sessionToken('member');
     const seller = request.cookies.get('velin_commerce_seller')?.value;

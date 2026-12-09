@@ -1,12 +1,10 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { commerceMode } from '@/lib/commerce/config';
 import { sameOrigin, sessionToken, upstream, UpstreamError } from '@/lib/commerce/server';
 import { readSession } from '@/lib/commerce/session-server';
 
 type Order = { id: string; fulfillment_status: string; status: string; items: { id: string; quantity: number; requires_shipping: boolean }[] };
 export async function POST(request: NextRequest) {
   try {
-    if (!commerceMode) throw new UpstreamError('Not found', 404);
     if (!sameOrigin(request)) throw new UpstreamError('Invalid origin', 403);
     const body = await request.json();
     if (typeof body.orderId !== 'string' || !/^order_[a-zA-Z0-9]+$/.test(body.orderId) || typeof body.locationId !== 'string' || !/^sloc_[a-zA-Z0-9]+$/.test(body.locationId)) throw new UpstreamError('Đơn hàng hoặc kho không hợp lệ', 400);

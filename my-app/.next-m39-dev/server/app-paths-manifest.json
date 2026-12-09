@@ -1,6 +1,0 @@
-{
-  "/api/commerce/auth/[actor]/route": "app/api/commerce/auth/[actor]/route.js",
-  "/api/commerce/data/[resource]/route": "app/api/commerce/data/[resource]/route.js",
-  "/api/commerce/vendor/product/route": "app/api/commerce/vendor/product/route.js",
-  "/marketplace/products/[slug]/page": "app/marketplace/products/[slug]/page.js"
-}

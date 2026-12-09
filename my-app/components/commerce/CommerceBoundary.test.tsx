@@ -3,7 +3,6 @@ import CommerceBoundary from './CommerceBoundary';
 
 let pathname = '/seller/products';
 jest.mock('next/navigation', () => ({ usePathname: () => pathname }));
-jest.mock('@/lib/commerce/config', () => ({ commerceMode: true }));
 
 test('does not mount a legacy page before integration', () => {
   const legacy = jest.fn(() => <div>Legacy page</div>);

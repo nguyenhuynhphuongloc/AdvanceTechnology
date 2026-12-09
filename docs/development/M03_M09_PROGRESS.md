@@ -1,5 +1,7 @@
 # M03–M09 — Checkpoint thực hiện
 
+R01 cutover: **PARTIAL**. Compose mặc định chỉ chạy Commerce, các container legacy đã dừng, biến chuyển mode và source microservices đã theo dõi được loại bỏ; client/trang frontend legacy và regression giao dịch/admin vẫn còn. Xem `R01_MERCUR_NATIVE_CUTOVER.md`.
+
 ## M03.1 / M03.2 — Tiếp tục triển khai
 
 Trạng thái cả hai: **PARTIAL**. Ảnh Commerce dùng volume Docker `commerce_media`, provider `@medusajs/file-local` và `COMMERCE_MEDIA_URL` (mặc định `http://localhost:19000/static`). Đây là lưu trữ local cho phát triển; chưa cấu hình provider cloud. MongoDB Atlas và Neon legacy không thay đổi.
@@ -10,12 +12,14 @@ Trạng thái cả hai: **PARTIAL**. Ảnh Commerce dùng volume Docker `commerc
 | A02 Upload | PARTIAL | PASS valid image | `my-app/app/api/commerce/vendor/upload/route.ts` dùng `/vendor/uploads`, kiểm tra file và giải mã metadata; URL trả về tải lại đúng bytes | Chưa có browser E2E và chưa kiểm thử đầy đủ lỗi upload |
 | A03 Gallery | PARTIAL | PASS create/removal | Upload 2 ảnh, chọn thumbnail, tạo product proposed, gỡ một ảnh và đọc lại qua BFF; `ImageGalleryEditor.tsx`, `CreateProduct.tsx`, `EditProduct.tsx` | Đổi thứ tự bị tắt: `product-edit-update-product.ts` upstream chuẩn hóa mảng bằng `.sort()` trước so sánh; thử đảo thứ tự trả 200 nhưng thứ tự lưu không đổi. Chưa xác minh published moderation |
 | A04 Shop media | PARTIAL | PASS seller API | Lưu/đọc logo và banner trên seller demo, sau đó khôi phục giá trị ban đầu; `CommerceSellerShop.tsx`, `vendor/shop/route.ts`, `CommerceShops.tsx` | Chưa kiểm thử giao diện khách hàng bằng browser |
-| B01 Descriptive attributes | PARTIAL | Unit only | `DescriptiveAttributes.tsx`, `product-options.ts`, `vendor/product/route.ts` hỗ trợ input khi tạo theo định nghĩa Mercur | Chưa xác minh runtime với định nghĩa mô tả; chưa sửa thuộc tính của sản phẩm hiện có |
-| B02 Category editing | PARTIAL | Chưa chạy | Form tạo product có chọn category và xác nhận trước khi xóa lựa chọn chưa lưu | Chưa hỗ trợ sửa category product hiện hữu và giữ attribute liên quan |
+| B01 Descriptive attributes | PARTIAL | Unit và đọc API | `DescriptiveAttributes.tsx`, `product-options.ts`, `vendor/product/route.ts`; `EditProductAttributes.tsx` và `vendor/product-attributes/route.ts` nối chỉnh sửa từng thuộc tính qua `/vendor/products/:id/attributes/batch`. Đã đọc lại product thử nghiệm, API trả `product_attribute_values` | Chưa có định nghĩa mô tả synthetic để kiểm thử tạo/sửa thực tế; chưa xác minh luồng duyệt published |
+| B02 Category editing | PARTIAL | Chưa chạy | Form tạo product giữ các lựa chọn tương thích khi đổi category và yêu cầu xác nhận trước khi bỏ lựa chọn không tương thích | Chưa hỗ trợ sửa category product hiện hữu và giữ attribute liên quan |
 | B03 Variant editing | PARTIAL | PASS trước đó | Tạo default và 6 variants; sửa tên variant proposed giữ ID; hồi quy default/6 variants PASS lượt này | Chưa thêm/bớt tổ hợp hiện hữu, chưa xác minh offer/order tham chiếu |
 | B04 Published moderation | PARTIAL | Chưa chạy | Product-change workflow hiện có; proposed tự confirm theo upstream | Chưa thử submit/approve/reject published product bằng tài khoản admin synthetic |
 
 Backend `bun run build` thành công sau thay đổi provider; TypeScript, Jest 2 suite/4 test và catalog-only BFF smoke thành công. Chưa chạy full backend/BFF smoke, browser E2E hay checkout trong lượt này. Các tệp chính đã sửa: `commerce-backend/medusa-config.ts`, `compose.yaml`; `my-app/app/api/commerce/vendor/{upload,product,product-change,shop}/route.ts`; `my-app/components/commerce/{ImageGalleryEditor,DescriptiveAttributes,CreateProduct,EditProduct,CommerceSellerShop,CommerceShops}.tsx`; `my-app/lib/commerce/product-options.ts` và test.
+
+Lượt tiếp theo: thêm `my-app/app/api/commerce/vendor/product-attributes/route.ts` và `my-app/components/commerce/EditProductAttributes.tsx`, gắn vào `EditProduct.tsx` để đọc và gửi thay đổi từng attribute mô tả qua workflow upstream; API đọc product mẫu có trả `product_attribute_values`. TypeScript, Jest product-options (3 test), catalog BFF smoke và build frontend thư mục riêng thành công. Chưa có dữ liệu attribute mô tả synthetic để xác minh mutation runtime; build hoàn tất trước thay đổi nhỏ về giữ selection khi đổi category, thay đổi đó đã qua TypeScript.
 
 ## M03.1 — Product, attributes và variants: PARTIAL
 
@@ -24,7 +28,7 @@ Backend `bun run build` thành công sau thay đổi provider; TypeScript, Jest 
 - Mã: `my-app/lib/commerce/product-options.ts`, `product-options.test.ts`, `my-app/app/api/commerce/data/[resource]/route.ts`, `vendor/product/route.ts`, `vendor/product-change/route.ts`, `my-app/components/commerce/CreateProduct.tsx`, `EditProduct.tsx`, `SellerCommerceView.tsx`, `CommerceBoundary.tsx`, trang seller new/edit và middleware.
 - Runtime: tạo sản phẩm không có axis và đọc lại một default variant; tạo 2 màu × 3 size và đọc lại 6 variant; sửa product proposed và đổi tên variant proposed, giữ nguyên ID variant; catalog BFF smoke thành công. Jest 4 suite/7 test và TypeScript thành công. Build frontend thành công trong thư mục build riêng sau khi build mặc định lỗi thiếu tệp chunk; có cảnh báo lint ở trang cũ. Dữ liệu thử được ghi vào PostgreSQL Commerce local.
 - Đã nối phân trang riêng cho danh sách product và lựa chọn product khi tạo offer. Runtime BFF có 21 product synthetic/mẫu: trang đầu 20, trang sau 1 và không trùng ID; kiểm tra này chưa phải browser E2E.
-- Chưa hoàn tất: attribute mô tả (`text`, `unit`, `single_select`, `toggle`) chưa có form; sửa category, thêm/bớt axis hoặc tổ hợp của sản phẩm hiện hữu chưa hỗ trợ. Chưa kiểm thử thay đổi published và duyệt product-change bằng admin, variant đang có offer/order, giao diện trên browser, hoặc đầy đủ smoke đa actor. Không kết luận M03.1 PASS khi các tiêu chí này còn thiếu.
+- Chưa hoàn tất: form tạo/sửa attribute mô tả chưa được xác minh runtime; sửa category, thêm/bớt axis hoặc tổ hợp của sản phẩm hiện hữu chưa hỗ trợ. Chưa kiểm thử thay đổi published và duyệt product-change bằng admin, variant đang có offer/order, giao diện trên browser, hoặc đầy đủ smoke đa actor. Không kết luận M03.1 PASS khi các tiêu chí này còn thiếu.
 
 ## M03.2 — Media: PARTIAL
 

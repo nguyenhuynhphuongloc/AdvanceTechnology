@@ -1,5 +1,4 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { commerceMode } from '@/lib/commerce/config';
 import { sameOrigin, sessionToken, upstream, UpstreamError } from '@/lib/commerce/server';
 
 function failure(error: unknown) {
@@ -7,13 +6,11 @@ function failure(error: unknown) {
 }
 export async function GET() {
   try {
-    if (!commerceMode) throw new UpstreamError('Not found', 404);
     return NextResponse.json(await upstream('/store/customers/me/addresses', { token: await sessionToken('customer'), store: true }));
   } catch (error) { return failure(error); }
 }
 export async function POST(request: NextRequest) {
   try {
-    if (!commerceMode) throw new UpstreamError('Not found', 404);
     if (!sameOrigin(request)) throw new UpstreamError('Invalid origin', 403);
     const body = await request.json();
     if (!['create', 'update', 'delete'].includes(body.action)) throw new UpstreamError('Thao tác không hợp lệ', 400);

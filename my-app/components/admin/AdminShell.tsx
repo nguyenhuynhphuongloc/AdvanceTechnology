@@ -4,7 +4,6 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import type { ReactNode } from "react";
 import AdminSessionGate, { useAdminSession } from "./AdminSessionGate";
-import { logoutAdmin } from "@/lib/admin/api";
 import {
   ADMIN_LOGIN_PATH,
   ADMIN_SELLERS_PATH,
@@ -19,8 +18,6 @@ import {
   ADMIN_ADMINS_PATH,
   ADMIN_PROFILE_PATH,
 } from "@/lib/admin/constants";
-import { clearAdminSessionToken } from "@/lib/admin/session";
-import { commerceMode } from "@/lib/commerce/config";
 import { logout as commerceLogout } from "@/lib/commerce/client";
 import CommerceBoundary from "@/components/commerce/CommerceBoundary";
 
@@ -157,7 +154,7 @@ const adminNavItems: AdminNavItem[] = [
   { href: ADMIN_ANALYTICS_PATH, label: "Analytics", group: "Overview", icon: "analytics" },
   // Users & Sellers
   { href: ADMIN_USERS_PATH, label: "Users", group: "Users & Sellers", icon: "users" },
-  { href: ADMIN_SELLERS_PATH, label: "Sellers", group: "Users & Sellers", icon: "userCog", unavailable: !commerceMode },
+  { href: ADMIN_SELLERS_PATH, label: "Sellers", group: "Users & Sellers", icon: "userCog", unavailable: false },
   { href: ADMIN_SELLER_PROFILES_PATH, label: "Seller Profiles", group: "Users & Sellers", icon: "store" },
   { href: ADMIN_ADMINS_PATH, label: "Admins", group: "Users & Sellers", icon: "userCog", noApi: true },
   // Stores
@@ -165,7 +162,7 @@ const adminNavItems: AdminNavItem[] = [
   { href: ADMIN_SHOP_APPROVALS_PATH, label: "Shop Approvals", group: "Moderation", icon: "checkCircle" },
   // Moderation
   { href: ADMIN_PRODUCT_APPROVALS_PATH, label: "Product Approvals", group: "Moderation", icon: "packageCheck" },
-  ...(commerceMode ? [{ href: '/admin/reviews', label: 'Reviews', group: 'Moderation', icon: 'checkCircle' }, { href: '/admin/promotions', label: 'Promotions', group: 'Catalog', icon: 'tag' }] : []),
+  ...([{ href: '/admin/reviews', label: 'Reviews', group: 'Moderation', icon: 'checkCircle' }, { href: '/admin/promotions', label: 'Promotions', group: 'Catalog', icon: 'tag' }]),
   { href: "/admin/reports", label: "Reports", group: "Moderation", icon: "fileText", noApi: true },
   { href: "/admin/products", label: "Products", group: "Catalog", icon: "package" },
   { href: "/admin/categories", label: "Categories", group: "Catalog", icon: "tag" },
@@ -202,12 +199,10 @@ function buildBreadcrumb(pathname: string): string[] {
 /* ─── Logout Button ─────────────────────────────────────────────── */
 function AdminLogoutButton() {
   const router = useRouter();
-  const { token } = useAdminSession();
 
   async function handleLogout() {
-    try { if (commerceMode) await commerceLogout('user'); else await logoutAdmin(token); } catch { /* ignore */ }
+    try { await commerceLogout('user'); } catch { /* ignore */ }
     finally {
-      if (!commerceMode) clearAdminSessionToken();
       router.replace(ADMIN_LOGIN_PATH);
       router.refresh();
     }

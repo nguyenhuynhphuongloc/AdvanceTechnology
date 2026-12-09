@@ -1,5 +1,0 @@
-2026/12/09-02:24:20.318 2a34 Creating DB D:\School_Proj\AdvanceTechnology\my-app\.tmp-detail-edge\Default\EdgeCoupons/coupons_data.db since it was missing.
-2026/12/09-02:24:20.345 2a34 Reusing MANIFEST D:\School_Proj\AdvanceTechnology\my-app\.tmp-detail-edge\Default\EdgeCoupons/coupons_data.db/MANIFEST-000001
-2026/12/09-02:24:20.534 5660 Level-0 table #5: started
-2026/12/09-02:24:20.538 5660 Level-0 table #5: 683273 bytes OK
-2026/12/09-02:24:20.543 5660 Delete type=0 #3
